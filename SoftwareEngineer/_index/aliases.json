@@ -46,6 +46,9 @@
       "allInnerTexts",
       "inputValue"
     ],
-    "getting rows and cell in tables": ["nth"]
+    "getting rows and cell in tables": ["nth"],
+    "Dropdown lists": ["click", "selectOption"],
+    "Radio button and check boxes": ["uncheck", "check", "click"],
+    "Date picker": ["date", "datetime", "fill"]
   }
 }

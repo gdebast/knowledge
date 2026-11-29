@@ -594,3 +594,98 @@ test("retriving table data", async ({ page }) => {
   expect(value).toBeTruthy();
 });
 ```
+
+# Selects, Radio, Checkboxes, Calendars, Autosuggest
+
+## Dropdown lists
+
+In HTML, there is two ways of making the dropdown list:
+
+- the static dropdown list contains static values in a `select` element. The following code explains how to select an element of the list.
+
+```html
+<div class="form-group">
+  <select id="country-select">
+    <option value="">Choose a country</option>
+    <option value="us">United States</option>
+    <option value="ca">Canada</option>
+  </select>
+</div>
+```
+
+```js
+const selectCountry = page.getByTestId("country-select");
+await selectCountry.selectOption("us");
+await selectCountry.selectOption({ label: "Canada" });
+await selectCountry.selectOption({ index: 1 });
+```
+
+- The custom dropdown list has a button on the top (here `skills-trigger`), which show the div bellow and thus reveal the options. The `click` event is used to show and select the element. The following code explains how to select an element of the list.
+
+```html
+<div>
+  <div data-testid="skills-trigger">
+    <span id="selected-skills" data-testid="selected-skills"
+      >Select skills</span
+    >
+    <span class="dropdown-arrow">▼</span>
+  </div>
+  <div>
+    <div data-testid="skill-javascript">JavaScript</div>
+    <div data-testid="skill-python">Python</div>
+  </div>
+</div>
+```
+
+```js
+const selectSkills = page.getByTestId("skills-trigger");
+await selectSkills.click();
+const skillsChoice = page.getByTestId("skill-javascript");
+await skillsChoice.click();
+```
+
+## Radio button and check boxes
+
+They are simply handled with the `click` or `check` event:
+
+```js
+const radioIntermediate = page
+  .locator(".radio-label")
+  .filter({ hasText: "Intermediate" });
+await radioIntermediate.click();
+```
+
+Specifically for check-boxes, we can use `uncheck`:
+
+```js
+const checkBox = page
+  .locator(".checkbox-group")
+  .locator(".checkbox-label")
+  .filter({ hasText: "Frontend" });
+await checkBox.check();
+await checkBox.uncheck();
+```
+
+## Date picker
+
+For native date picker, the html element `input` is using the type `date`. In this case, we need to use the `YYYY-MM-DD` format:
+
+```html
+<input type="date" data-testid="birth-date-picker" />
+```
+
+```js
+const nativeDatePicker = page.getByTestId("birth-date-picker");
+await nativeDatePicker.fill("1988-01-10");
+```
+
+For native date-time picker, the `input` is using the type `datetime-local`. The format is `YYYY-MM-DDTHH:mm`
+
+```html
+<input type="datetime-local" data-testid="datetime-picker" />
+```
+
+```js
+const nativeDateTimePicker = page.getByTestId("datetime-picker");
+await nativeDateTimePicker.fill("1988-01-10T20:20");
+```
