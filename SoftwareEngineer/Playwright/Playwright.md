@@ -689,3 +689,44 @@ For native date-time picker, the `input` is using the type `datetime-local`. The
 const nativeDateTimePicker = page.getByTestId("datetime-picker");
 await nativeDateTimePicker.fill("1988-01-10T20:20");
 ```
+
+# Windows, Frames, Dialogs, Files
+
+## Child windows & Tabs
+
+Some buttons might open a new tab in the browser. To do that, we must wait for the click event and catch for the event that pops the new tab. This is done by synchrozing the two promises, a getting only the result of the popup event. Once done, the result of this promise is the new tab/page on which we can use other locator and actions.
+
+```js
+const [newTabPage] = await Promise.all([
+  page.waitForEvent("popup"),
+  page.getByRole("button", { name: "Open New Tab" }).click(),
+]);
+
+await newTabPage.waitForLoadState();
+const closeTabButton = newTabPage.getByRole("button", "Close This Tab");
+await expect(closeTabButton).toBeVisible();
+await newTabPage.close();
+```
+
+Some button also pops new windows, which are also new pages one which we can continue the test. Getting the new window is simalar to getting a new tab.
+
+```js
+const [newWindow] = await Promise.all([
+  page.waitForEvent("popup"),
+  page.getByRole("button", { name: "Open New Window" }).click(),
+]);
+await newWindow.waitForLoadState();
+expect(context.pages().length).toBe(2);
+```
+
+## Iframes and Iframe locators
+
+An Iframes is a web page embedded inside of another webpage. It is recognizable with its `<iframe>...</iframe>` html tag which has its own `head` and `body`. It has also its own url. There are internal and external iframes which respectivelly shows page of the same address and port, and of different address and port.
+
+To get the content of an iframe, we should first get the iframe with `frameLocator` with the `id` of the frame.
+
+```js
+const internalIframe = page.frameLocator("#internal-frame");
+const title = internalIframe.getByRole("heading", { level: 3 });
+await expect(title).toHaveText("Inside Frame Content");
+```

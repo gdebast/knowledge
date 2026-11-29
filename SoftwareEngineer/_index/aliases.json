@@ -49,6 +49,8 @@
     "getting rows and cell in tables": ["nth"],
     "Dropdown lists": ["click", "selectOption"],
     "Radio button and check boxes": ["uncheck", "check", "click"],
-    "Date picker": ["date", "datetime", "fill"]
+    "Date picker": ["date", "datetime", "fill"],
+    "Child windows & Tabs": ["waitForEvent", "close"],
+    "Iframes and Iframe locators": ["iframe", "frameLocator"]
   }
 }
