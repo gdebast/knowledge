@@ -406,6 +406,26 @@ export default function RandomTabButton() {
 }
 ```
 
+When this updater function returns the EXACT same object/array it received, React sees no change (it compares with Object.is, like ===) and skips the re-render. Returning a new array, even with the same content, always counts as a change. For instance, the following code does not make trigger any re-rendering, even if the `setArray` is called on click.
+
+```jsx
+import { useState } from "react";
+
+export default function RandomTabButton() {
+ const [getArray, setArray] = useState([]);
+
+ const onClick = function () {
+  setArray((previousArray) => previousArray);
+ };
+
+ return (
+  <li>
+   <button onClick={onClick}>{getArray.join()}</button>
+  </li>
+ );
+}
+```
+
 It is important to know that we execute a setter, this execution is scheduled on a queue.
 
 ### lifting the state up
@@ -1178,7 +1198,7 @@ export default App;
 ### useEffect dependencies
 
 The dependencies array is the second argument of useEffect. If one of these values changes, the function of useEffect is re-executed. For instance, above, if the open props changes, we need to re-execute the useEffect function to open or close the Modal component.  
-The meaning of “changes” is defined by the \===operator, so we have to be very careful with what we put in this array. For instance two functions are equal if they are the same pointer.
+The meaning of "changes" is defined by the `===` operator, so we have to be very careful with what we put in this array. For instance two functions are equal if they are the same pointer. Technically, any object/function defined outside the `UseEffect` function (they are captured), should be in this list. As the useState function setter is consider stable, it is not needed to put it in dependency lists.
 
 ### useEffect clean up function
 
@@ -1463,6 +1483,45 @@ The other advantage of using this key, is that React compares the old and new DO
 States updates are scheduled on a queue. Therefore, the new state is not accessible directly after the use of the state setter. The order of the schedule is the order of the usage.
 
 If multiple state updates are scheduled one after another, they are executed together, and only the final state value is used to re-render the tree. This is called state batching.
+
+## Class-based component
+
+### Error Boundaries
+
+Error boundaries is pattern in React. Error Boundaries is a special component that can catch exception sent by a child component, and render a fall-back component if the child fails.
+
+For instance, in the following code, if `Grid` component throws an exception, a paragraph is displayed as fall-back.
+
+```tsx
+import { Component, type ReactNode } from "react";
+
+type BoundaryProps = { children: ReactNode; onError: (error: Error) => void };
+class Boundary extends Component<BoundaryProps, { error: Error | null }> {
+ state = { error: null as Error | null };
+ static getDerivedStateFromError(error: Error) {
+  return { error };
+ }
+ componentDidCatch(error: Error) {
+  this.props.onError(error);
+ }
+ render() {
+  return this.state.error ? <p>Fallback: {this.state.error.message}</p> : this.props.children;
+ }
+}
+
+...
+
+export default function App() {
+ ...
+ return (
+  <>
+   <Boundary>
+    <Grid />
+   </Boundary>
+  </>
+ );
+}
+```
 
 ## Sending Http request
 

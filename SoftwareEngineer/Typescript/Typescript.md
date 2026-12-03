@@ -40,14 +40,28 @@ let userName2 = "gatien";
 
 ## Assigning Types to Functions
 
-function can have typed parameters and return. Type inference works on optional parameters. A function has a type too.
+functions can have typed parameters and return. Type inference works on optional parameters. A function has a type too.
 
 ```ts
 type AddFunctionType = (a: number, b?: number) => number;
 
 const add: AddFunctionType = function (a: number, b = 10): number {
-  return a + b;
+ return a + b;
 };
+```
+
+## function forwarding arguments
+
+It is not a typescript but a javascript logic.
+When a function calls another function, the argument are forwarded in the same order. This can be observed in the following code. `map` passes the value and the index of the element:
+
+```ts
+function print(str: string, index?: number): string {
+ return `${str}, ${index}`;
+}
+
+console.log(["10", "10", "10"].map(print)); // [ '10, 0', '10, 1', '10, 2' ]
+console.log(["10", "10", "10"].map((s) => print(s))); // [ '10, undefined', '10, undefined', '10, undefined' ]
 ```
 
 ## The "any" Type
@@ -127,7 +141,7 @@ The Record\<K,V\> type is the C++ std::map:
 type User = { name: string; age: number };
 
 let rec: Record<number, User> = {
-  1: { name: "gatien", age: 38 },
+ 1: { name: "gatien", age: 38 },
 };
 console.log(rec[1].name); //print gatien
 
@@ -141,18 +155,18 @@ The enum in ts are stored as integers by default, but we can have a string inste
 
 ```ts
 enum Role {
-  Admin = "Admin",
-  EndUser = "EndUser",
-  KeyUser = "KeyUser",
+ Admin = "Admin",
+ EndUser = "EndUser",
+ KeyUser = "KeyUser",
 }
 
 enum action {
-  Read,
-  Writte,
+ Read,
+ Writte,
 }
 
 const printEnum = function (r: {}): void {
-  console.log(r.toString());
+ console.log(r.toString());
 };
 
 printEnum(Role.Admin); //print Admin
@@ -168,7 +182,7 @@ type Role = "Admin" | "EndUser" | "KeyUser";
 let role: Role = "KeyUser";
 
 const printEnum = function (r: {}): void {
-  console.log(r.toString());
+ console.log(r.toString());
 };
 
 printEnum(role); //print KeyUser
@@ -182,8 +196,8 @@ The never type indicates that function will throw an exception:
 type Logger = (message: string) => never;
 
 const add: Logger = function (a: string): never {
-  console.log(a);
-  throw new Error(a);
+ console.log(a);
+ throw new Error(a);
 };
 ```
 
@@ -207,7 +221,7 @@ type User = { name: string };
 type UserLikely = User | null;
 
 const LogUser = function (user: UserLikely): void {
-  console.log(user!.name);
+ console.log(user!.name);
 };
 
 LogUser({ name: "gatien" });
@@ -241,7 +255,7 @@ Optional type means that it may be undefined. We mark it with a question mark af
 
 ```ts
 function log(message?: string): void {
-  console.log(message ?? "default message");
+ console.log(message ?? "default message");
 }
 
 type User = { name: string; age: number; role?: string };
@@ -260,11 +274,11 @@ like in JS, it is possible to accept any number of arguments of the same type wi
 
 ```ts
 const add = function (...args: number[]): number {
-  let total = 0;
-  for (const elt of args) {
-    total += elt;
-  }
-  return total;
+ let total = 0;
+ for (const elt of args) {
+  total += elt;
+ }
+ return total;
 };
 
 console.log(add(1, 2, 3, 4));
@@ -274,11 +288,11 @@ it is also possible to store the values in tuples, but then is a fixed number of
 
 ```ts
 const add = function (...args: [number, number]): number {
-  let total = 0;
-  for (const elt of args) {
-    total += elt;
-  }
-  return total;
+ let total = 0;
+ for (const elt of args) {
+  total += elt;
+ }
+ return total;
 };
 
 console.log(add(1, 2));
@@ -290,13 +304,13 @@ We can make sure a property value can never be overwritten with the **readonly**
 
 ```ts
 type User = {
-  readonly name: string;
-  age: number;
+ readonly name: string;
+ age: number;
 };
 
 const gatien: User = {
-  name: "gatien",
-  age: 38,
+ name: "gatien",
+ age: 38,
 };
 
 gatien.age = 39;
@@ -354,12 +368,12 @@ Class definitions are very similar to vanilla JS. There is a constructor, we use
 
 ```ts
 class User {
-  constructor(name: string) {
-    this.name = name;
-  }
+ constructor(name: string) {
+  this.name = name;
+ }
 
-  name: string;
-  private isAlive = true; // default initialization
+ name: string;
+ private isAlive = true; // default initialization
 }
 
 const user = new User("Gatien");
@@ -370,11 +384,14 @@ Like in C++ and C\#, there is a quick way to initialize properties. We must use 
 
 ```ts
 class User {
-  constructor(private readonly name: string, public age: number) {}
+ constructor(
+  private readonly name: string,
+  public age: number,
+ ) {}
 
-  greet() {
-    console.log(`I'm ${this.name}`);
-  }
+ greet() {
+  console.log(`I'm ${this.name}`);
+ }
 }
 
 const user = new User("Gatien", 38);
@@ -388,14 +405,14 @@ the get keyword can be added next to a method name to tell that a property or ca
 
 ```ts
 class User {
-  constructor(
-    private readonly firstName: string,
-    private readonly lastName: string
-  ) {}
+ constructor(
+  private readonly firstName: string,
+  private readonly lastName: string,
+ ) {}
 
-  get fullName(): string {
-    return `${this.firstName} ${this.lastName}`;
-  }
+ get fullName(): string {
+  return `${this.firstName} ${this.lastName}`;
+ }
 }
 
 const user = new User("Gatien", "De Bast");
@@ -406,13 +423,13 @@ Same for setters:
 
 ```ts
 class User {
-  private _job?: string;
+ private _job?: string;
 
-  constructor(private readonly _name: string) {}
+ constructor(private readonly _name: string) {}
 
-  set job(job: string) {
-    this._job = job;
-  }
+ set job(job: string) {
+  this._job = job;
+ }
 }
 
 const user = new User("Gatien");
@@ -423,17 +440,17 @@ Static methods and properties are similar to C++ and C\#:
 
 ```ts
 class User {
-  private static _type: string = "User";
+ private static _type: string = "User";
 
-  constructor(private readonly _name: string) {}
+ constructor(private readonly _name: string) {}
 
-  static greet(): void {
-    console.log(`I'm ${User._type}`);
-  }
+ static greet(): void {
+  console.log(`I'm ${User._type}`);
+ }
 
-  greet(): void {
-    console.log(`I'm ${this._name}, that's my name as ${User._type}`);
-  }
+ greet(): void {
+  console.log(`I'm ${this._name}, that's my name as ${User._type}`);
+ }
 }
 
 const user = new User("Gatien");
@@ -447,21 +464,24 @@ We can inherit from another class with the **extends** keyword. protected member
 
 ```ts
 class User {
-  constructor(protected readonly _name: string) {}
+ constructor(protected readonly _name: string) {}
 
-  greet() {
-    console.log(`I'm ${this._name}`);
-  }
+ greet() {
+  console.log(`I'm ${this._name}`);
+ }
 }
 
 class Employee extends User {
-  constructor(private _jobTitle: string, protected readonly _name: string) {
-    super(_name);
-  }
+ constructor(
+  private _jobTitle: string,
+  protected readonly _name: string,
+ ) {
+  super(_name);
+ }
 
-  greet() {
-    console.log(`I'm ${this._name}, I'm a ${this._jobTitle}`);
-  }
+ greet() {
+  console.log(`I'm ${this._name}, I'm a ${this._jobTitle}`);
+ }
 }
 
 const user = new User("Gatien");
@@ -474,17 +494,20 @@ An abstract class is meant to always be derived from and not instantiated:
 
 ```ts
 abstract class User {
-  constructor(protected readonly _name: string) {}
+ constructor(protected readonly _name: string) {}
 }
 
 class Employee extends User {
-  constructor(private _jobTitle: string, protected readonly _name: string) {
-    super(_name);
-  }
+ constructor(
+  private _jobTitle: string,
+  protected readonly _name: string,
+ ) {
+  super(_name);
+ }
 
-  greet() {
-    console.log(`I'm ${this._name}, I'm a ${this._jobTitle}`);
-  }
+ greet() {
+  console.log(`I'm ${this._name}, I'm a ${this._jobTitle}`);
+ }
 }
 
 const employee = new Employee("Developer", "Gatien");
@@ -497,24 +520,24 @@ interfaces are defined with the interface keywords. They must be implemented by 
 
 ```ts
 interface IUser {
-  greet(): void;
+ greet(): void;
 }
 
 class Employee implements IUser {
-  constructor(
-    private readonly _jobTitle: string,
-    private readonly _name: string
-  ) {}
+ constructor(
+  private readonly _jobTitle: string,
+  private readonly _name: string,
+ ) {}
 
-  greet(): void {
-    console.log(`I'm ${this._name}, I'm a ${this._jobTitle}`);
-  }
+ greet(): void {
+  console.log(`I'm ${this._name}, I'm a ${this._jobTitle}`);
+ }
 }
 
 const user: IUser = {
-  greet() {
-    console.log(`I'm a simple user`);
-  },
+ greet() {
+  console.log(`I'm a simple user`);
+ },
 };
 
 const employee = new Employee("Developer", "Gatien");
@@ -526,19 +549,22 @@ We can declare multiple time the same interface so that all definitions are merg
 
 ```ts
 interface IUser {
-  name: string;
+ name: string;
 }
 
 interface IUser {
-  greet(): void;
+ greet(): void;
 }
 
 class Employee implements IUser {
-  constructor(private readonly _jobTitle: string, public name: string) {}
+ constructor(
+  private readonly _jobTitle: string,
+  public name: string,
+ ) {}
 
-  greet(): void {
-    console.log(`I'm ${this.name}, I'm a ${this._jobTitle}`);
-  }
+ greet(): void {
+  console.log(`I'm ${this.name}, I'm a ${this._jobTitle}`);
+ }
 }
 
 const employee: IUser = new Employee("Developer", "Gatien");
@@ -550,19 +576,22 @@ Multiple interface implementation is possible:
 
 ```ts
 interface IUserWithName {
-  name: string;
+ name: string;
 }
 
 interface IUserWithGreet {
-  greet(): void;
+ greet(): void;
 }
 
 class Employee implements IUserWithGreet, IUserWithName {
-  constructor(private readonly _jobTitle: string, public name: string) {}
+ constructor(
+  private readonly _jobTitle: string,
+  public name: string,
+ ) {}
 
-  greet(): void {
-    console.log(`I'm ${this.name}, I'm a ${this._jobTitle}`);
-  }
+ greet(): void {
+  console.log(`I'm ${this.name}, I'm a ${this._jobTitle}`);
+ }
 }
 
 const employee: IUserWithGreet = new Employee("Developer", "Gatien");
@@ -573,19 +602,22 @@ It is also possible to extend interfaces:
 
 ```ts
 interface IUserWithName {
-  name: string;
+ name: string;
 }
 
 interface IUser extends IUserWithName {
-  greet(): void;
+ greet(): void;
 }
 
 class Employee implements IUser {
-  constructor(private readonly _jobTitle: string, public name: string) {}
+ constructor(
+  private readonly _jobTitle: string,
+  public name: string,
+ ) {}
 
-  greet(): void {
-    console.log(`I'm ${this.name}, I'm a ${this._jobTitle}`);
-  }
+ greet(): void {
+  console.log(`I'm ${this.name}, I'm a ${this._jobTitle}`);
+ }
 }
 
 const employee: IUser = new Employee("Developer", "Gatien");
@@ -607,14 +639,14 @@ type AccessedFileDate = FileData & Status;
 type AccessedDatabaseData = DatabaseDate & Status;
 
 const file: AccessedFileDate = {
-  path: "path",
-  content: "content",
-  isOpen: true,
+ path: "path",
+ content: "content",
+ isOpen: true,
 };
 
 const data: AccessedDatabaseData = {
-  url: "url",
-  isOpen: true,
+ url: "url",
+ isOpen: true,
 };
 ```
 
@@ -629,23 +661,23 @@ The first technique is to use the **in** operator to check if a discriminating p
 ```ts
 type FileSource = { path: string };
 const fileSource: FileSource = {
-  path: "some/path/to/file.csv",
+ path: "some/path/to/file.csv",
 };
 
 type DBSource = { connectionUrl: string };
 const dbSource: DBSource = {
-  connectionUrl: "some-connection-url",
+ connectionUrl: "some-connection-url",
 };
 
 type Source = FileSource | DBSource;
 
 function loadData(source: Source) {
-  console.log(source.path); // compiler error
-  if ("path" in source) {
-    console.log(source.path);
-    return;
-  }
-  console.log(source.connectionUrl);
+ console.log(source.path); // compiler error
+ if ("path" in source) {
+  console.log(source.path);
+  return;
+ }
+ console.log(source.connectionUrl);
 }
 ```
 
@@ -656,24 +688,24 @@ The second technique is to add a shared property like **type**, to the unions, a
 ```ts
 type FileSource = { type: "file"; path: string };
 const fileSource: FileSource = {
-  type: "file",
-  path: "some/path/to/file.csv",
+ type: "file",
+ path: "some/path/to/file.csv",
 };
 
 type DBSource = { type: "db"; connectionUrl: string };
 const dbSource: DBSource = {
-  type: "db",
-  connectionUrl: "some-connection-url",
+ type: "db",
+ connectionUrl: "some-connection-url",
 };
 
 type Source = FileSource | DBSource;
 
 function loadData(source: Source) {
-  if (source.type === "file") {
-    console.log(source.path);
-    return;
-  }
-  console.log(source.connectionUrl);
+ if (source.type === "file") {
+  console.log(source.path);
+  return;
+ }
+ console.log(source.connectionUrl);
 }
 ```
 
@@ -683,19 +715,19 @@ Another way to discriminate is when the object is an instance of a class so we c
 
 ```ts
 class User {
-  constructor(public name: string) {}
+ constructor(public name: string) {}
 
-  join() {
-    console.log(`${this.name} is joining.`);
-  }
+ join() {
+  console.log(`${this.name} is joining.`);
+ }
 }
 
 class Admin {
-  constructor(permissions: string[]) {}
+ constructor(permissions: string[]) {}
 
-  scan() {
-    console.log("scanning");
-  }
+ scan() {
+  console.log("scanning");
+ }
 }
 
 const user = new User("Max");
@@ -704,11 +736,11 @@ const admin = new Admin(["ban", "restore"]);
 type Entity = User | Admin;
 
 function init(entity: Entity) {
-  if (entity instanceof User) {
-    entity.join();
-    return;
-  }
-  entity.scan();
+ if (entity instanceof User) {
+  entity.join();
+  return;
+ }
+ entity.scan();
 }
 
 init(user);
@@ -721,25 +753,25 @@ In modern typescript we can outsource the check to another function which return
 ```ts
 type FileSource = { type: "file"; path: string };
 const fileSource: FileSource = {
-  type: "file",
-  path: "some/path/to/file.csv",
+ type: "file",
+ path: "some/path/to/file.csv",
 };
 
 type DBSource = { type: "db"; connectionUrl: string };
 const dbSource: DBSource = {
-  type: "db",
-  connectionUrl: "some-connection-url",
+ type: "db",
+ connectionUrl: "some-connection-url",
 };
 
 type Source = FileSource | DBSource;
 const s: Source = fileSource;
 
 function isFile(source: Source): source is FileSource {
-  return source.type == "file";
+ return source.type == "file";
 }
 
 if (isFile(s)) {
-  console.log(s.path);
+ console.log(s.path);
 }
 ```
 
@@ -749,11 +781,11 @@ If we pass a union to a function, and this function returns either one type or a
 
 ```ts
 function desc(val: string | any[]) {
-  if (typeof val === "string") {
-    const numberOfWords = val.split(" ").length;
-    return `${numberOfWords} words`;
-  }
-  return val.length;
+ if (typeof val === "string") {
+  const numberOfWords = val.split(" ").length;
+  return `${numberOfWords} words`;
+ }
+ return val.length;
 }
 
 const desc1: string | number = desc("Hello world");
@@ -766,11 +798,11 @@ However, if we use function overloading, by mapping the input to the output type
 function desc(val: string): string;
 function desc(val: any[]): number;
 function desc(val: string | any[]) {
-  if (typeof val === "string") {
-    const numberOfWords = val.split(" ").length;
-    return `${numberOfWords} words`;
-  }
-  return val.length;
+ if (typeof val === "string") {
+  const numberOfWords = val.split(" ").length;
+  return `${numberOfWords} words`;
+ }
+ return val.length;
 }
 
 const desc1: string = desc("Hello world");
@@ -811,13 +843,13 @@ satisfies asks typescript to check that the assignment satisfies a type but lets
 
 ```ts
 type Endpoint = {
-  method: "GET" | "POST" | "DELETE";
-  path: string;
+ method: "GET" | "POST" | "DELETE";
+ path: string;
 };
 
 const endpoints = {
-  places: { method: "GET", path: "/Places" },
-  deletePlace: { method: "DELETE", path: "/Places" },
+ places: { method: "GET", path: "/Places" },
+ deletePlace: { method: "DELETE", path: "/Places" },
 } satisfies Record<string, Endpoint>;
 ```
 
@@ -825,14 +857,14 @@ The above makes sure that any added endpoint follows a certain pattern, but the 
 
 ```ts
 type Endpoint = {
-  method: "GET" | "POST" | "DELETE";
-  path: string;
+ method: "GET" | "POST" | "DELETE";
+ path: string;
 };
 
 const endpoints = {
-  places: { method: "GET", path: "/Places" },
-  deletePlace: { method: "DELETE", path: "/Places" },
-  updatePlaces: { method: "PUT", path: "/Places" }, // compilation error
+ places: { method: "GET", path: "/Places" },
+ deletePlace: { method: "DELETE", path: "/Places" },
+ updatePlaces: { method: "PUT", path: "/Places" }, // compilation error
 } satisfies Record<string, Endpoint>;
 ```
 
@@ -860,7 +892,7 @@ type KeyValueDataStore<K, V> = { [property: K]: V };
 
 ```ts
 function merge<T>(a: T, b: T) {
-  return [a, b];
+ return [a, b];
 }
 
 const merged = merge("Mathilde", "Gatien"); // merged is string[]
@@ -873,7 +905,7 @@ This keyword in the definition of the generic (a function, a class or an object)
 
 ```ts
 function mergeObj<K, T extends Record<string, K>>(a: T, b: T) {
-  return { ...a, ...b };
+ return { ...a, ...b };
 }
 
 const newObj = mergeObj({ name: "Gatien" }, { firstName: "De Bast" });
@@ -884,11 +916,11 @@ console.log(newObj);
 
 ```ts
 class User<T> {
-  constructor(private m_id: T) {}
+ constructor(private m_id: T) {}
 
-  get id(): T {
-    return this.m_id;
-  }
+ get id(): T {
+  return this.m_id;
+ }
 }
 
 let gatien = new User<string>("Gatien");
@@ -901,38 +933,38 @@ console.log(jew.id); // print : 1
 
 ```ts
 class LinkedListNode<V> {
-  constructor(
-    public value: V,
-    public previous: LinkedListNode<V> | null,
-    public next: LinkedListNode<V> | null
-  ) {}
+ constructor(
+  public value: V,
+  public previous: LinkedListNode<V> | null,
+  public next: LinkedListNode<V> | null,
+ ) {}
 }
 
 type NodeVisitor<V> = (value: V) => void;
 
 class LinkedList<V> {
-  constructor() {}
+ constructor() {}
 
-  public addFront(value: V): void {
-    const oldFrontNode = this.m_frontNode;
-    const newElement = new LinkedListNode<V>(value, null, oldFrontNode);
-    if (oldFrontNode !== null) oldFrontNode.previous = newElement;
-    this.m_frontNode = newElement;
+ public addFront(value: V): void {
+  const oldFrontNode = this.m_frontNode;
+  const newElement = new LinkedListNode<V>(value, null, oldFrontNode);
+  if (oldFrontNode !== null) oldFrontNode.previous = newElement;
+  this.m_frontNode = newElement;
+ }
+
+ public visit(visitor: NodeVisitor<V>): void {
+  let currentNode = this.m_frontNode;
+  while (currentNode !== null) {
+   visitor(currentNode.value);
+   currentNode = currentNode.next;
   }
+ }
 
-  public visit(visitor: NodeVisitor<V>): void {
-    let currentNode = this.m_frontNode;
-    while (currentNode !== null) {
-      visitor(currentNode.value);
-      currentNode = currentNode.next;
-    }
-  }
-
-  private m_frontNode: LinkedListNode<V> | null = null;
+ private m_frontNode: LinkedListNode<V> | null = null;
 }
 
 function logValue(value: string) {
-  console.log(value);
+ console.log(value);
 }
 
 const list = new LinkedList<string>();
@@ -959,12 +991,12 @@ const gatien: User = { name: "gatien", age: 38 };
 type UserRole = { user: typeof gatien; role: typeof role; exp: typeof exp };
 
 const gr: UserRole = {
-  // "user" can contain any name and age
-  user: { name: "mathilde", age: 34 },
-  // "role" and "exp" can only be "Admin"
-  // and 1000 because the variable is a primitive const
-  role: "Admin",
-  exp: 1000,
+ // "user" can contain any name and age
+ user: { name: "mathilde", age: 34 },
+ // "role" and "exp" can only be "Admin"
+ // and 1000 because the variable is a primitive const
+ role: "Admin",
+ exp: 1000,
 };
 ```
 
@@ -985,7 +1017,7 @@ We can also use keyof to constrain the type of a generic argument, if one of the
 
 ```ts
 function getProp<V extends object, K extends keyof V>(obj: V, key: K) {
-  return obj[key];
+ return obj[key];
 }
 
 const gatien = { name: "gatien", age: 38 };
@@ -998,9 +1030,9 @@ We can define a sub-type from a type with accessing the property name. If we hav
 
 ```ts
 type AppUser = {
-  name: string;
-  age: number;
-  permissions: [{ id: string; title: string; desc: string }];
+ name: string;
+ age: number;
+ permissions: [{ id: string; title: string; desc: string }];
 };
 
 type Perms = AppUser["permissions"]; // array of permissions
@@ -1015,7 +1047,7 @@ Mapped types can be made with union types, with the in operator. They constrain 
 type ReadPermissions = "no-read" | "read";
 
 type PermissionHandlers = {
-  [permission in ReadPermissions]: () => void;
+ [permission in ReadPermissions]: () => void;
 };
 ```
 
@@ -1023,22 +1055,22 @@ Mapped types have the same properties of another type. It can be useful if we wa
 
 ```ts
 type Operations = {
-  add: (a: number, b: number) => number;
-  substract: (a: number, b: number) => number;
+ add: (a: number, b: number) => number;
+ substract: (a: number, b: number) => number;
 };
 
 type Result = {
-  [resultof in keyof Operations]: number;
+ [resultof in keyof Operations]: number;
 };
 
 const operations: Operations = {
-  add: (a, b) => a + b,
-  substract: (a, b) => a - b,
+ add: (a, b) => a + b,
+ substract: (a, b) => a - b,
 };
 
 const result: Result = {
-  add: operations.add(1, 1),
-  substract: operations.substract(1, 1),
+ add: operations.add(1, 1),
+ substract: operations.substract(1, 1),
 };
 ```
 
@@ -1046,12 +1078,12 @@ They can be generic types:
 
 ```ts
 type Operations = {
-  add: (a: number, b: number) => number;
-  substract: (a: number, b: number) => number;
+ add: (a: number, b: number) => number;
+ substract: (a: number, b: number) => number;
 };
 
 type Result<O> = {
-  [resultof in keyof O]: number;
+ [resultof in keyof O]: number;
 };
 ```
 
@@ -1059,13 +1091,13 @@ A mapped type properties include the optional (?) and readonly constraints.
 
 ```ts
 type Operations = {
-  readonly add: (a: number, b: number) => number;
-  substract?: (a: number, b: number) => number;
+ readonly add: (a: number, b: number) => number;
+ substract?: (a: number, b: number) => number;
 };
 
 type Result = {
-  // add is readonly and substract is optional
-  [resultof in keyof Operations]: number;
+ // add is readonly and substract is optional
+ [resultof in keyof Operations]: number;
 };
 ```
 
@@ -1073,23 +1105,22 @@ If the based type has optional properties, we can remove this constraint with **
 
 ```ts
 type Operations = {
-  add?: (a: number, b: number) => number;
-  readonly substract: (a: number, b: number) => number;
+ add?: (a: number, b: number) => number;
+ readonly substract: (a: number, b: number) => number;
 };
 
 type Result = {
-  -readonly [resultof in keyof Operations]-?: number;
+ -readonly [resultof in keyof Operations]-?: number;
 };
 
 const operations: Operations = {
-  add: (a, b) => a + b,
-  substract: (a, b) => a - b,
+ add: (a, b) => a + b,
+ substract: (a, b) => a - b,
 };
 
 const result: Result = {
-  add: operations.add(1, 1),
-  substract:
-    operations.substract !== undefined ? operations.substract(1, 1) : 1,
+ add: operations.add(1, 1),
+ substract: operations.substract !== undefined ? operations.substract(1, 1) : 1,
 };
 ```
 
@@ -1113,16 +1144,16 @@ We can derive union types with template literal and keyof. In combination with m
 
 ```ts
 type Rivers = {
-  danube: string;
-  meuse: string;
-  rhin: string;
+ danube: string;
+ meuse: string;
+ rhin: string;
 };
 
 // "SourceOf-danube" | "SourceOf-meuse" | "SourceOf-rhin"
 type RiversProperty = `SourceOf-${keyof Rivers}`;
 
 type RiverSources = {
-  [source in RiversProperty]: string;
+ [source in RiversProperty]: string;
 };
 ```
 
@@ -1183,18 +1214,15 @@ This decorator is written at the top of the class and executed when the class is
 In the following example we add the age property, but it is not accessible by the caller of Person.
 
 ```ts
-const age = function <T extends new (...args: any[]) => any>(
-  target: T,
-  ctx: ClassDecoratorContext
-) {
-  return class extends target {
-    age = 35;
-  };
+const age = function <T extends new (...args: any[]) => any>(target: T, ctx: ClassDecoratorContext) {
+ return class extends target {
+  age = 35;
+ };
 };
 
 @age
 class Person {
-  name = "Max";
+ name = "Max";
 }
 
 const p = new Person();
@@ -1205,22 +1233,19 @@ console.log(p.age); // compiler error
 In this example, we change the constructor to add a logging phase, at construction:
 
 ```ts
-const logger = function <T extends new (...args: any[]) => any>(
-  target: T,
-  ctx: ClassDecoratorContext
-) {
-  return class extends target {
-    constructor(...args: any[]) {
-      super(...args);
-      console.log("class constructor");
-      console.log(this);
-    }
-  };
+const logger = function <T extends new (...args: any[]) => any>(target: T, ctx: ClassDecoratorContext) {
+ return class extends target {
+  constructor(...args: any[]) {
+   super(...args);
+   console.log("class constructor");
+   console.log(this);
+  }
+ };
 };
 
 @logger
 class Person {
-  name = "Max";
+ name = "Max";
 }
 
 const p = new Person();
@@ -1236,11 +1261,11 @@ In JS, the this keyword in a method, is the instance that executes the method. I
 
 ```ts
 class Person {
-  name = "Max";
+ name = "Max";
 
-  greet() {
-    console.log(`Hello, I'm ${this.name}`);
-  }
+ greet() {
+  console.log(`Hello, I'm ${this.name}`);
+ }
 }
 
 const p = new Person();
@@ -1257,15 +1282,15 @@ To solve this issue, JS has the bind method which binds an object to a method, s
 
 ```ts
 class Person {
-  name = "Max";
+ name = "Max";
 
-  constructor() {
-    this.greet = this.greet.bind(this);
-  }
+ constructor() {
+  this.greet = this.greet.bind(this);
+ }
 
-  greet() {
-    console.log(`Hello, I'm ${this.name}`);
-  }
+ greet() {
+  console.log(`Hello, I'm ${this.name}`);
+ }
 }
 
 const p = new Person();
@@ -1282,18 +1307,18 @@ A common use case of the decorator for method is the autobind which automaticall
 
 ```ts
 const autobind = function (target: Function, ctx: ClassMethodDecoratorContext) {
-  ctx.addInitializer(function (this: any) {
-    this[ctx.name] = this[ctx.name].bind(this);
-  });
+ ctx.addInitializer(function (this: any) {
+  this[ctx.name] = this[ctx.name].bind(this);
+ });
 };
 
 class Person {
-  name = "Max";
+ name = "Max";
 
-  @autobind
-  greet() {
-    console.log(`Hello, I'm ${this.name}`);
-  }
+ @autobind
+ greet() {
+  console.log(`Hello, I'm ${this.name}`);
+ }
 }
 
 const p = new Person();
@@ -1312,24 +1337,24 @@ Replacing the body of the method is done with the following. Observe the **this*
 
 ```ts
 const log = function (target: Function, ctx: ClassMethodDecoratorContext) {
-  return function (this: any, ...args: any[]) {
-    console.log(`executing ${ctx.name.toString()}`);
-    target.apply(this, args);
-  };
+ return function (this: any, ...args: any[]) {
+  console.log(`executing ${ctx.name.toString()}`);
+  target.apply(this, args);
+ };
 };
 
 class Person {
-  name = "Max";
+ name = "Max";
 
-  @log
-  greetWithPrefix(message: string) {
-    console.log(`${message}, I'm ${this.name}`);
-  }
+ @log
+ greetWithPrefix(message: string) {
+  console.log(`${message}, I'm ${this.name}`);
+ }
 
-  @log
-  greet() {
-    console.log(`Hello, I'm ${this.name}`);
-  }
+ @log
+ greet() {
+  console.log(`Hello, I'm ${this.name}`);
+ }
 }
 
 const p = new Person();
@@ -1344,23 +1369,23 @@ we can change the initial value of the field by returning a function.
 
 ```ts
 const fieldLog = function (target: undefined, ctx: ClassFieldDecoratorContext) {
-  return (initialValue: string) => {
-    console.log("decorator");
-    return initialValue + " De bast";
-  };
+ return (initialValue: string) => {
+  console.log("decorator");
+  return initialValue + " De bast";
+ };
 };
 
 class Person {
-  @fieldLog
-  name = "Gatien";
+ @fieldLog
+ name = "Gatien";
 
-  constructor() {
-    console.log("constructor");
-  }
+ constructor() {
+  console.log("constructor");
+ }
 
-  greet() {
-    console.log(`Hello, I'm ${this.name}`);
-  }
+ greet() {
+  console.log(`Hello, I'm ${this.name}`);
+ }
 }
 
 const p = new Person();
@@ -1373,20 +1398,20 @@ A decorator factory is a function returning a decorator, therefore if we execute
 
 ```ts
 function replacer(suffix: string) {
-  return function (target: undefined, ctx: ClassFieldDecoratorContext) {
-    return (initialValue: string) => {
-      return initialValue + suffix;
-    };
+ return function (target: undefined, ctx: ClassFieldDecoratorContext) {
+  return (initialValue: string) => {
+   return initialValue + suffix;
   };
+ };
 }
 
 class Person {
-  @replacer("De Bast")
-  name = "Gatien";
+ @replacer("De Bast")
+ name = "Gatien";
 
-  greet() {
-    console.log(`Hello, I'm ${this.name}`);
-  }
+ greet() {
+  console.log(`Hello, I'm ${this.name}`);
+ }
 }
 
 const p = new Person();
@@ -1399,7 +1424,7 @@ The experimental decorator is the old TS support for decorators. You’ll need t
 
 ```json
 {
-  "experimentalDecorators": true
+ "experimentalDecorators": true
 }
 ```
 
@@ -1413,19 +1438,19 @@ This is the old way. We usually separate two files like the following. Any entit
 
 ```ts
 namespace GDB {
-  export class Person {
-    name: string = "";
-    constructor(name: string) {
-      this.name = name;
-    }
+ export class Person {
+  name: string = "";
+  constructor(name: string) {
+   this.name = name;
   }
+ }
 }
 ```
 
 ```ts
 /// <reference path="gdb-person.ts" />
 namespace GDB {
-  const p = new Person("Gatien");
+ const p = new Person("Gatien");
 }
 ```
 
@@ -1439,7 +1464,7 @@ The ES/JS module feature needs to be activated in the package.json via:
 
 ```json
 {
-  "type": "module"
+ "type": "module"
 }
 ```
 
@@ -1447,10 +1472,10 @@ The separation in multiple files make use of the standard ES/JS keywords **impor
 
 ```ts
 export class Person {
-  name: string = "";
-  constructor(name: string) {
-    this.name = name;
-  }
+ name: string = "";
+ constructor(name: string) {
+  this.name = name;
+ }
 }
 ```
 
@@ -1465,10 +1490,10 @@ If there are multiple export, rather then import them all inside the {}, we can 
 
 ```ts
 export class Person {
-  name: string = "";
-  constructor(name: string) {
-    this.name = name;
-  }
+ name: string = "";
+ constructor(name: string) {
+  this.name = name;
+ }
 }
 
 export const author = new Person("THE ONE");
@@ -1488,10 +1513,10 @@ If a file contains only one export, we may use the **default** keyword. In the i
 
 ```ts
 export default class Person {
-  name: string = "";
-  constructor(name: string) {
-    this.name = name;
-  }
+ name: string = "";
+ constructor(name: string) {
+  this.name = name;
+ }
 }
 ```
 
@@ -1565,9 +1590,9 @@ Zod is a run-time type check. For instance, we can check that a payload (a json 
 
 ```json
 {
-  "title": "test",
-  "id": 5,
-  "values": ["1", "3"]
+ "title": "test",
+ "id": 5,
+ "values": ["1", "3"]
 }
 ```
 
@@ -1576,15 +1601,15 @@ import z from "zod";
 import fs from "node:fs";
 
 const dataSchema = z.object({
-  title: z.string(),
-  id: z.number(),
-  values: z.array(z.string()),
+ title: z.string(),
+ id: z.number(),
+ values: z.array(z.string()),
 });
 
 type Data = z.infer<typeof dataSchema>;
 
 function logData(data: Data) {
-  console.log(data);
+ console.log(data);
 }
 
 const content: any = JSON.parse(fs.readFileSync("data.json").toString());
@@ -1604,11 +1629,11 @@ npm install axios
 import axios from "axios";
 
 type StartWarPeople = {
-  name: string;
+ name: string;
 };
 
 axios.get<StartWarPeople>("https://swapi.dev/api/people/1").then((response) => {
-  console.log(response.data.name); // prints Luke Skywalker
+ console.log(response.data.name); // prints Luke Skywalker
 });
 ```
 
@@ -1634,18 +1659,18 @@ We can type the props of a React component:
 
 ```tsx
 type HeaderProps = {
-  image: {
-    src: string;
-    alt: string;
-  };
+ image: {
+  src: string;
+  alt: string;
+ };
 };
 
 export default function Header({ image }: HeaderProps) {
-  return (
-    <header>
-      <img {...image} />
-    </header>
-  );
+ return (
+  <header>
+   <img {...image} />
+  </header>
+ );
 }
 ```
 
@@ -1656,11 +1681,11 @@ import Header from "./components/Header";
 import goalImg from "./assets/goals.jpg";
 
 export default function App() {
-  return (
-    <main>
-      <Header image={{ src: goalImg, alt: "list of goals" }} />
-    </main>
-  );
+ return (
+  <main>
+   <Header image={{ src: goalImg, alt: "list of goals" }} />
+  </main>
+ );
 }
 ```
 
@@ -1672,20 +1697,20 @@ With a children prop, the type is **ReactNode**
 import { type ReactNode } from "react";
 
 type HeaderProps = {
-  image: {
-    src: string;
-    alt: string;
-  };
-  children: ReactNode;
+ image: {
+  src: string;
+  alt: string;
+ };
+ children: ReactNode;
 };
 
 export default function Header({ image, children }: HeaderProps) {
-  return (
-    <header>
-      <img {...image} />
-      {children}
-    </header>
-  );
+ return (
+  <header>
+   <img {...image} />
+   {children}
+  </header>
+ );
 }
 ```
 
@@ -1696,13 +1721,13 @@ import Header from "./components/Header";
 import goalImg from "./assets/goals.jpg";
 
 export default function App() {
-  return (
-    <main>
-      <Header image={{ src: goalImg, alt: "list of goals" }}>
-        <h1>Your Course Goals</h1>
-      </Header>
-    </main>
-  );
+ return (
+  <main>
+   <Header image={{ src: goalImg, alt: "list of goals" }}>
+    <h1>Your Course Goals</h1>
+   </Header>
+  </main>
+ );
 }
 ```
 
@@ -1714,31 +1739,31 @@ An alternative way of defining a React TS component is with using the generic FC
 import type { FC } from "react";
 
 type Goal = {
-  id: number;
-  title: string;
-  description: string;
+ id: number;
+ title: string;
+ description: string;
 };
 
 type CourseGoalsProps = {
-  goals: Goal[];
+ goals: Goal[];
 };
 
 const CourseGoals: FC<CourseGoalsProps> = ({ goals }: CourseGoalsProps) => {
-  return (
-    <ul>
-      {goals.map((goal) => (
-        <li key={goal.id}>
-          <article>
-            <div>
-              <h2>{goal.title}</h2>
-              <p>{goal.description}</p>
-            </div>
-            <button>Delete</button>
-          </article>
-        </li>
-      ))}
-    </ul>
-  );
+ return (
+  <ul>
+   {goals.map((goal) => (
+    <li key={goal.id}>
+     <article>
+      <div>
+       <h2>{goal.title}</h2>
+       <p>{goal.description}</p>
+      </div>
+      <button>Delete</button>
+     </article>
+    </li>
+   ))}
+  </ul>
+ );
 };
 
 export default CourseGoals;
@@ -1755,27 +1780,27 @@ import { CourseGoals, type Goal } from "./components/CourseGoals";
 import { useState } from "react";
 
 export default function App() {
-  const [goals, setGoals] = useState<Goal[]>([
-    {
-      id: 1,
-      title: "Learn TS",
-      description: "Learn typescript from the ground up.",
-    },
-    {
-      id: 2,
-      title: "Practice TS",
-      description: "Practice working with typescript",
-    },
-  ]);
+ const [goals, setGoals] = useState<Goal[]>([
+  {
+   id: 1,
+   title: "Learn TS",
+   description: "Learn typescript from the ground up.",
+  },
+  {
+   id: 2,
+   title: "Practice TS",
+   description: "Practice working with typescript",
+  },
+ ]);
 
-  return (
-    <main>
-      <Header image={{ src: goalImg, alt: "list of goals" }}>
-        <h1>Your Course Goals</h1>
-      </Header>
-      <CourseGoals goals={goals} />
-    </main>
-  );
+ return (
+  <main>
+   <Header image={{ src: goalImg, alt: "list of goals" }}>
+    <h1>Your Course Goals</h1>
+   </Header>
+   <CourseGoals goals={goals} />
+  </main>
+ );
 }
 ```
 
@@ -1790,36 +1815,36 @@ import { useRef, type FormEvent } from "react";
 import { type Goal } from "./CourseGoals";
 
 export type NewGoalProps = {
-  addGoal: (newGoal: Goal) => void;
-  newId: number;
+ addGoal: (newGoal: Goal) => void;
+ newId: number;
 };
 
 export function NewGoal({ addGoal, newId }: NewGoalProps) {
-  const goalRef = useRef<HTMLInputElement>(null);
-  const summaryRef = useRef<HTMLInputElement>(null);
+ const goalRef = useRef<HTMLInputElement>(null);
+ const summaryRef = useRef<HTMLInputElement>(null);
 
-  const handleSubmit = function (event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const goalTitle = goalRef.current.value;
-    const goalSummary = summaryRef.current.value;
-    addGoal({ id: newId, title: goalTitle, description: goalSummary });
-  };
+ const handleSubmit = function (event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  const goalTitle = goalRef.current.value;
+  const goalSummary = summaryRef.current.value;
+  addGoal({ id: newId, title: goalTitle, description: goalSummary });
+ };
 
-  return (
-    <form onSubmit={handleSubmit}>
-      <p>
-        <label htmlFor="goal">Your goal</label>
-        <input ref={goalRef} id="goal" type="text" />
-      </p>
-      <p>
-        <label htmlFor="summary">Short summary</label>
-        <input ref={summaryRef} id="summary" type="text" />
-      </p>
-      <p>
-        <button>Add Goal</button>
-      </p>
-    </form>
-  );
+ return (
+  <form onSubmit={handleSubmit}>
+   <p>
+    <label htmlFor="goal">Your goal</label>
+    <input ref={goalRef} id="goal" type="text" />
+   </p>
+   <p>
+    <label htmlFor="summary">Short summary</label>
+    <input ref={summaryRef} id="summary" type="text" />
+   </p>
+   <p>
+    <button>Add Goal</button>
+   </p>
+  </form>
+ );
 }
 ```
 
@@ -1852,15 +1877,15 @@ The tsconfig.json file should be:
 
 ```json
 {
-  "compilerOptions": {
-    "target": "ES2022",
-    "esModuleInterop": true,
-    "skipLibCheck": true,
-    "module": "NodeNext",
-    "outDir": "dist",
-    "lib": ["ES2022", "dom"],
-    "strict": true
-  }
+ "compilerOptions": {
+  "target": "ES2022",
+  "esModuleInterop": true,
+  "skipLibCheck": true,
+  "module": "NodeNext",
+  "outDir": "dist",
+  "lib": ["ES2022", "dom"],
+  "strict": true
+ }
 }
 ```
 
@@ -1885,8 +1910,8 @@ Moreover, we have to add the “types”:\[“nodes”\] to the tsconfig.json �
 import { createServer } from "node:http";
 
 const server = createServer((req, res) => {
-  console.log(req.method);
-  res.end("<h1>hello</h1>");
+ console.log(req.method);
+ res.end("<h1>hello</h1>");
 });
 
 server.listen(3000);
@@ -1909,7 +1934,7 @@ import express from "express";
 const app = express();
 
 app.get("/hello", (req, res) => {
-  res.json({ message: "hello" });
+ res.json({ message: "hello" });
 });
 
 app.listen(3000);
@@ -1930,11 +1955,9 @@ app.use(express.json());
 app.use(router);
 
 // adding exception filter middleware
-app.use(
-  (err: Error, request: Request, response: Response, next: NextFunction) => {
-    response.status(404).json({ error: err.message });
-  }
-);
+app.use((err: Error, request: Request, response: Response, next: NextFunction) => {
+ response.status(404).json({ error: err.message });
+});
 
 app.listen(3000);
 ```
@@ -1946,29 +1969,29 @@ import { addTodo, getTodos, getTodo, updateTodo, removeTodo } from "../data.js";
 const router = express.Router();
 
 router.post("/todos", (request, response) => {
-  const text = request.body.text;
-  const addedTodo = addTodo(text);
-  response.json({ message: "Todo added", todo: addedTodo });
+ const text = request.body.text;
+ const addedTodo = addTodo(text);
+ response.json({ message: "Todo added", todo: addedTodo });
 });
 
 router.get("/todos", (request, response) => {
-  const all = getTodos();
-  response.json({ todos: all });
+ const all = getTodos();
+ response.json({ todos: all });
 });
 
 router.get("/todos/:id", (request, response) => {
-  const todo = getTodo(+request.params.id);
-  response.json(todo);
+ const todo = getTodo(+request.params.id);
+ response.json(todo);
 });
 
 router.patch("/todos/:id", (request, response) => {
-  const todo = updateTodo(+request.params.id, request.body.text);
-  response.json(todo);
+ const todo = updateTodo(+request.params.id, request.body.text);
+ response.json(todo);
 });
 
 router.delete("/todos/:id", (request, response) => {
-  removeTodo(+request.params.id);
-  response.json({ message: "todo deleted" });
+ removeTodo(+request.params.id);
+ response.json({ message: "todo deleted" });
 });
 
 export default router;
@@ -2007,11 +2030,7 @@ To allow that:
 - every import should import from ts files and not js file
 
 ```ts
-import express, {
-  type NextFunction,
-  type Request,
-  type Response,
-} from "express";
+import express, { type NextFunction, type Request, type Response } from "express";
 import router from "./routes/todo.ts";
 ```
 
@@ -2019,11 +2038,11 @@ import router from "./routes/todo.ts";
 
 ```json
 {
-  "compilerOptions": {
-    "allowImportingTsExtensions": true,
-    "noEmit": true,
-    "verbatimModuleSyntax": true
-  }
+ "compilerOptions": {
+  "allowImportingTsExtensions": true,
+  "noEmit": true,
+  "verbatimModuleSyntax": true
+ }
 }
 ```
 

@@ -6,7 +6,7 @@
 One row per heading of the notes. *Keywords* are extracted from the section
 content; *aliases* (in italics) come from `aliases.json`.
 
-185 concepts in 5 files.
+200 concepts in 5 files.
 
 - [AI/AI-coding-workflow/AI-coding-workflow.md](#aiai-coding-workflowai-coding-workflowmd)
 - [AI/AI-native-SDLC-playbook/AI-native-SDLC-playbook.md](#aiai-native-sdlc-playbookai-native-sdlc-playbookmd)
@@ -51,14 +51,29 @@ content; *aliases* (in italics) come from `aliases.json`.
 | &nbsp;&nbsp;Fixtures - Page, Context, Browser | Core Concepts Browser, Context, Page, Fixtures | @playwright/test, test, expect | [L47](../Playwright/Playwright.md#L47) |
 | &nbsp;&nbsp;Structure of a Spec File | Core Concepts Browser, Context, Page, Fixtures | @playwright/test, test, expect | [L110](../Playwright/Playwright.md#L110) |
 | &nbsp;&nbsp;Before and After Hooks | Core Concepts Browser, Context, Page, Fixtures | @playwright/test, test, expect | [L140](../Playwright/Playwright.md#L140) |
-| &nbsp;&nbsp;Test steps | Core Concepts Browser, Context, Page, Fixtures | @playwright/test, test, expect | [L180](../Playwright/Playwright.md#L180) |
-| Test runner basics |  |  | [L198](../Playwright/Playwright.md#L198) |
-| &nbsp;&nbsp;Tags | Test runner basics | @playwright/test, test, expect | [L200](../Playwright/Playwright.md#L200) |
-| &nbsp;&nbsp;VS code test explorer | Test runner basics |  | [L225](../Playwright/Playwright.md#L225) |
-| &nbsp;&nbsp;Running playwright command | Test runner basics |  | [L237](../Playwright/Playwright.md#L237) |
-| &nbsp;&nbsp;Annotations | Test runner basics | @playwright/test, test, expect | [L294](../Playwright/Playwright.md#L294) |
-| &nbsp;&nbsp;Reporter | Test runner basics | @playwright/test, defineConfig, devices | [L351](../Playwright/Playwright.md#L351) |
-| &nbsp;&nbsp;npm custom script | Test runner basics |  | [L374](../Playwright/Playwright.md#L374) |
+| &nbsp;&nbsp;Test steps | Core Concepts Browser, Context, Page, Fixtures | @playwright/test, test, expect | [L182](../Playwright/Playwright.md#L182) |
+| Test runner basics |  |  | [L200](../Playwright/Playwright.md#L200) |
+| &nbsp;&nbsp;Tags | Test runner basics | @playwright/test, test, expect | [L202](../Playwright/Playwright.md#L202) |
+| &nbsp;&nbsp;VS code test explorer | Test runner basics | playwright.config.js | [L227](../Playwright/Playwright.md#L227) |
+| &nbsp;&nbsp;Running playwright command | Test runner basics |  | [L239](../Playwright/Playwright.md#L239) |
+| &nbsp;&nbsp;Annotations | Test runner basics | @playwright/test, test, expect | [L296](../Playwright/Playwright.md#L296) |
+| &nbsp;&nbsp;Reporter | Test runner basics | @playwright/test, defineConfig, devices | [L353](../Playwright/Playwright.md#L353) |
+| &nbsp;&nbsp;npm custom script | Test runner basics |  | [L376](../Playwright/Playwright.md#L376) |
+| Locators |  |  | [L391](../Playwright/Playwright.md#L391) |
+| &nbsp;&nbsp;getByRole and strict mode | Locators | page.getByRole, expect, page.getByRole(), @playwright/test, test, *getByRole* | [L393](../Playwright/Playwright.md#L393) |
+| &nbsp;&nbsp;More getBy locators | Locators | getByLabel, getByPlaceholder, input, label, img, *getByLabel*, *getByPlaceholder*, *getByText*, *getByAltText*, *getByTitle*, *getByTestId*, *locator* | [L421](../Playwright/Playwright.md#L421) |
+| &nbsp;&nbsp;Filtering and chaining locators | Locators | filter(), getByRole, toggle, @playwright/test, expect, test, *locator*, *filter* | [L462](../Playwright/Playwright.md#L462) |
+| Reading & writing UI data |  |  | [L513](../Playwright/Playwright.md#L513) |
+| &nbsp;&nbsp;Typing and Keyboard | Reading & writing UI data | focus, click, page.keyboard, type, press, fill, @playwright/test, expect, test, *keyboard*, *focus*, *press*, *fill*, *type* | [L515](../Playwright/Playwright.md#L515) |
+| &nbsp;&nbsp;Text retrieval methods | Reading & writing UI data | textContent, innerText, allTextContents, allInnerTexts, inputValue, *textContent*, *innerText*, *allTextContents*, *allInnerTexts*, *inputValue* | [L553](../Playwright/Playwright.md#L553) |
+| &nbsp;&nbsp;getting rows and cell in tables | Reading & writing UI data | nth, *nth* | [L580](../Playwright/Playwright.md#L580) |
+| Selects, Radio, Checkboxes, Calendars, Autosuggest |  |  | [L598](../Playwright/Playwright.md#L598) |
+| &nbsp;&nbsp;Dropdown lists | Selects, Radio, Checkboxes, Calendars, Autosuggest | select, click, *click*, *selectOption* | [L600](../Playwright/Playwright.md#L600) |
+| &nbsp;&nbsp;Radio button and check boxes | Selects, Radio, Checkboxes, Calendars, Autosuggest | click, check, uncheck, *uncheck*, *check*, *click* | [L647](../Playwright/Playwright.md#L647) |
+| &nbsp;&nbsp;Date picker | Selects, Radio, Checkboxes, Calendars, Autosuggest | input, date, *date*, *datetime*, *fill* | [L669](../Playwright/Playwright.md#L669) |
+| Windows, Frames, Dialogs, Files |  |  | [L693](../Playwright/Playwright.md#L693) |
+| &nbsp;&nbsp;Child windows & Tabs | Windows, Frames, Dialogs, Files | *waitForEvent*, *close* | [L695](../Playwright/Playwright.md#L695) |
+| &nbsp;&nbsp;Iframes and Iframe locators | Windows, Frames, Dialogs, Files | head, body, frameLocator, id, *iframe*, *frameLocator* | [L722](../Playwright/Playwright.md#L722) |
 
 ## React/React.md
 
