@@ -6,10 +6,12 @@
 One row per heading of the notes. *Keywords* are extracted from the section
 content; *aliases* (in italics) come from `aliases.json`.
 
-200 concepts in 5 files.
+228 concepts in 7 files.
 
 - [AI/AI-coding-workflow/AI-coding-workflow.md](#aiai-coding-workflowai-coding-workflowmd)
 - [AI/AI-native-SDLC-playbook/AI-native-SDLC-playbook.md](#aiai-native-sdlc-playbookai-native-sdlc-playbookmd)
+- [AI/Claude-Academy/Claude-Code-101.md](#aiclaude-academyclaude-code-101md)
+- [AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md](#aihow-the-claude-code-team-does-code-reviewhow-the-claude-code-team-does-code-reviewmd)
 - [Playwright/Playwright.md](#playwrightplaywrightmd)
 - [React/React.md](#reactreactmd)
 - [Typescript/Typescript.md](#typescripttypescriptmd)
@@ -39,6 +41,41 @@ content; *aliases* (in italics) come from `aliases.json`.
 | &nbsp;&nbsp;Test | The AI-native SDLC playbook | CLAUDE.md | [L97](../AI/AI-native-SDLC-playbook/AI-native-SDLC-playbook.md#L97) |
 | &nbsp;&nbsp;Review | The AI-native SDLC playbook | spec.md, plan.md, CLAUDE.md, SKILL.md | [L109](../AI/AI-native-SDLC-playbook/AI-native-SDLC-playbook.md#L109) |
 | &nbsp;&nbsp;Maintain | The AI-native SDLC playbook | intend.md, spec.md | [L115](../AI/AI-native-SDLC-playbook/AI-native-SDLC-playbook.md#L115) |
+
+## AI/Claude-Academy/Claude-Code-101.md
+
+| Concept | Chapter | Keywords | Link |
+|---|---|---|---|
+| What is Claude Code? |  |  | [L3](../AI/Claude-Academy/Claude-Code-101.md#L3) |
+| How Claude Code works |  |  | [L20](../AI/Claude-Academy/Claude-Code-101.md#L20) |
+| &nbsp;&nbsp;The Agentic Loop | How Claude Code works |  | [L22](../AI/Claude-Academy/Claude-Code-101.md#L22) |
+| &nbsp;&nbsp;Context Window | How Claude Code works | CLAUDE.md | [L34](../AI/Claude-Academy/Claude-Code-101.md#L34) |
+| &nbsp;&nbsp;Tools | How Claude Code works |  | [L48](../AI/Claude-Academy/Claude-Code-101.md#L48) |
+| &nbsp;&nbsp;Permissions | How Claude Code works |  | [L52](../AI/Claude-Academy/Claude-Code-101.md#L52) |
+| Claude terminal |  |  | [L63](../AI/Claude-Academy/Claude-Code-101.md#L63) |
+| &nbsp;&nbsp;Installing | Claude terminal |  | [L65](../AI/Claude-Academy/Claude-Code-101.md#L65) |
+| &nbsp;&nbsp;Shifting mode | Claude terminal |  | [L79](../AI/Claude-Academy/Claude-Code-101.md#L79) |
+| The explore → plan → code → commit workflow |  |  | [L83](../AI/Claude-Academy/Claude-Code-101.md#L83) |
+| &nbsp;&nbsp;Explore and Plan | The explore → plan → code → commit workflow |  | [L85](../AI/Claude-Academy/Claude-Code-101.md#L85) |
+| &nbsp;&nbsp;Code | The explore → plan → code → commit workflow |  | [L89](../AI/Claude-Academy/Claude-Code-101.md#L89) |
+| &nbsp;&nbsp;Review and Commit | The explore → plan → code → commit workflow |  | [L95](../AI/Claude-Academy/Claude-Code-101.md#L95) |
+
+## AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md
+
+| Concept | Chapter | Keywords | Link |
+|---|---|---|---|
+| How the Claude Code team does code review |  |  | [L3](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L3) |
+| &nbsp;&nbsp;Rethinking the purpose of code review | How the Claude Code team does code review |  | [L5](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L5) |
+| &nbsp;&nbsp;The scarce resource: human time and attention | How the Claude Code team does code review |  | [L14](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L14) |
+| &nbsp;&nbsp;The life of a change | How the Claude Code team does code review |  | [L31](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L31) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Before the PR: The work is verified before anyone else looks. | How the Claude Code team does code review > The life of a change |  | [L33](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L33) |
+| &nbsp;&nbsp;&nbsp;&nbsp;During the PR: AI review on every pull request | How the Claude Code team does code review > The life of a change |  | [L44](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L44) |
+| &nbsp;&nbsp;&nbsp;&nbsp;During the PR: Human approval, scaled by risk | How the Claude Code team does code review > The life of a change |  | [L50](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L50) |
+| &nbsp;&nbsp;&nbsp;&nbsp;During the PR: merge queue | How the Claude Code team does code review > The life of a change |  | [L54](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L54) |
+| &nbsp;&nbsp;&nbsp;&nbsp;After Merge: Fast detection, fast rollback | How the Claude Code team does code review > The life of a change |  | [L58](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L58) |
+| &nbsp;&nbsp;Where humans stay in the loop | How the Claude Code team does code review |  | [L64](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L64) |
+| &nbsp;&nbsp;When we change direction | How the Claude Code team does code review |  | [L73](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L73) |
+| &nbsp;&nbsp;How you can adopt this process | How the Claude Code team does code review | CLAUDE.md, REVIEW.md | [L77](../AI/How-the-Claude-Code-team-does-code-review/How-the-Claude-Code-team-does-code-review.md#L77) |
 
 ## Playwright/Playwright.md
 
@@ -84,76 +121,78 @@ content; *aliases* (in italics) come from `aliases.json`.
 | &nbsp;&nbsp;React Essentials - Components, JSX, Props, State & More | React - The complete guide |  | [L20](../React/React.md#L20) |
 | &nbsp;&nbsp;&nbsp;&nbsp;Components | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L22](../React/React.md#L22) |
 | &nbsp;&nbsp;&nbsp;&nbsp;declaration | React - The complete guide > React Essentials - Components, JSX, Props, State & More | react-dom/client, ReactDOM | [L30](../React/React.md#L30) |
-| &nbsp;&nbsp;&nbsp;&nbsp;child component | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L66](../React/React.md#L66) |
-| &nbsp;&nbsp;&nbsp;&nbsp;dynamic properties | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L95](../React/React.md#L95) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Properties | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L139](../React/React.md#L139) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Default property value | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L314](../React/React.md#L314) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Styling | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L329](../React/React.md#L329) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Event handling | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L347](../React/React.md#L347) |
-| &nbsp;&nbsp;&nbsp;&nbsp;State | React - The complete guide > React Essentials - Components, JSX, Props, State & More | react, useState | [L367](../React/React.md#L367) |
-| &nbsp;&nbsp;&nbsp;&nbsp;lifting the state up | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L411](../React/React.md#L411) |
-| &nbsp;&nbsp;&nbsp;&nbsp;controlled component | React - The complete guide > React Essentials - Components, JSX, Props, State & More | Demo, react, useState | [L416](../React/React.md#L416) |
-| &nbsp;&nbsp;&nbsp;&nbsp;CSS Classes | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L448](../React/React.md#L448) |
-| &nbsp;&nbsp;React Essentials - Deep Dive | React - The complete guide |  | [L464](../React/React.md#L464) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Avoiding using JSX | React - The complete guide > React Essentials - Deep Dive |  | [L466](../React/React.md#L466) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Fragment and empty elements | React - The complete guide > React Essentials - Deep Dive |  | [L471](../React/React.md#L471) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Forwarding props to wrapped elements | React - The complete guide > React Essentials - Deep Dive |  | [L494](../React/React.md#L494) |
-| &nbsp;&nbsp;Styling React Components | React - The complete guide |  | [L515](../React/React.md#L515) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Vanilla CSS Styles Are NOT Scoped To Components! | React - The complete guide > Styling React Components |  | [L517](../React/React.md#L517) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Styling React Apps with Inline Styles | React - The complete guide > Styling React Components |  | [L523](../React/React.md#L523) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Dynamic & Conditional Styling with CSS Files & CSS Classes | React - The complete guide > Styling React Components |  | [L546](../React/React.md#L546) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Scoping CSS Rules with CSS Modules | React - The complete guide > Styling React Components |  | [L550](../React/React.md#L550) |
-| &nbsp;&nbsp;&nbsp;&nbsp;The Styled-Component package | React - The complete guide > Styling React Components | styled-components, styled | [L577](../React/React.md#L577) |
-| &nbsp;&nbsp;Debugging React Application | React - The complete guide |  | [L690](../React/React.md#L690) |
-| &nbsp;&nbsp;&nbsp;&nbsp;StrictMode | React - The complete guide > Debugging React Application | react, StrictMode, react-dom/client, ReactDOM | [L692](../React/React.md#L692) |
-| &nbsp;&nbsp;Working with Refs and Portals | React - The complete guide |  | [L709](../React/React.md#L709) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Connecting & Accessing HTML Elements via Refs | React - The complete guide > Working with Refs and Portals | react, useState, useRef | [L711](../React/React.md#L711) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Storing members of components | React - The complete guide > Working with Refs and Portals | react, useRef | [L745](../React/React.md#L745) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Forwarding Refs to Custom Components | React - The complete guide > Working with Refs and Portals | react, useRef | [L770](../React/React.md#L770) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Refs vs State Values | React - The complete guide > Working with Refs and Portals |  | [L802](../React/React.md#L802) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Exposing Component APIs via the useImperativeHandle Hook | React - The complete guide > Working with Refs and Portals | react, useState, useRef, useImperativeHandle | [L810](../React/React.md#L810) |
-| &nbsp;&nbsp;React’s Context API & useReducer | React - The complete guide |  | [L864](../React/React.md#L864) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Understanding Prop Drilling | React - The complete guide > React’s Context API & useReducer | *prop drilling* | [L866](../React/React.md#L866) |
-| &nbsp;&nbsp;&nbsp;&nbsp;React’s Context API | React - The complete guide > React’s Context API & useReducer | react, createContext, useState, use | [L878](../React/React.md#L878) |
-| &nbsp;&nbsp;&nbsp;&nbsp;useReducer hook | React - The complete guide > React’s Context API & useReducer | react, createContext, useReducer | [L1026](../React/React.md#L1026) |
-| &nbsp;&nbsp;Handling side effects & working with useEffect hook | React - The complete guide |  | [L1082](../React/React.md#L1082) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Using useEffect for Handling (Some) Side Effects | React - The complete guide > Handling side effects & working with useEffect hook | react, useRef, useState, useEffect, react-dom, createPortal | [L1087](../React/React.md#L1087) |
-| &nbsp;&nbsp;&nbsp;&nbsp;useEffect dependencies | React - The complete guide > Handling side effects & working with useEffect hook |  | [L1178](../React/React.md#L1178) |
-| &nbsp;&nbsp;&nbsp;&nbsp;useEffect clean up function | React - The complete guide > Handling side effects & working with useEffect hook | react, useEffect, useState, *effect cleanup*, *teardown*, *unsubscribe* | [L1183](../React/React.md#L1183) |
-| &nbsp;&nbsp;&nbsp;&nbsp;useEffect not needed | React - The complete guide > Handling side effects & working with useEffect hook |  | [L1228](../React/React.md#L1228) |
-| &nbsp;&nbsp;&nbsp;&nbsp;useCallback | React - The complete guide > Handling side effects & working with useEffect hook | Demo, handlePick, Picker, useCallback, react, useState | [L1232](../React/React.md#L1232) |
-| &nbsp;&nbsp;A look behind the scene of React and optimization techniques | React - The complete guide |  | [L1273](../React/React.md#L1273) |
-| &nbsp;&nbsp;&nbsp;&nbsp;React Builds A Component Tree / How React Works Behind The Scenes | React - The complete guide > A look behind the scene of React and optimization techniques | react, useState | [L1275](../React/React.md#L1275) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Avoiding Component Function Executions with memo() | React - The complete guide > A look behind the scene of React and optimization techniques | react, useState, memo, *React.memo*, *memoized component* | [L1317](../React/React.md#L1317) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Understanding the useMemo() Hook | React - The complete guide > A look behind the scene of React and optimization techniques |  | [L1360](../React/React.md#L1360) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Introducing the React Compiler | React - The complete guide > A look behind the scene of React and optimization techniques |  | [L1364](../React/React.md#L1364) |
-| &nbsp;&nbsp;&nbsp;&nbsp;React Uses A Virtual DOM - Time To Explore It! | React - The complete guide > A look behind the scene of React and optimization techniques |  | [L1368](../React/React.md#L1368) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Why Keys Matter When Managing State! | React - The complete guide > A look behind the scene of React and optimization techniques | react, useState | [L1377](../React/React.md#L1377) |
-| &nbsp;&nbsp;&nbsp;&nbsp;State Scheduling & Batching | React - The complete guide > A look behind the scene of React and optimization techniques | *batching*, *functional state update* | [L1461](../React/React.md#L1461) |
-| &nbsp;&nbsp;Sending Http request | React - The complete guide |  | [L1467](../React/React.md#L1467) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Sending HTTP Requests via useEffect | React - The complete guide > Sending Http request | react, useState, useEffect | [L1469](../React/React.md#L1469) |
-| &nbsp;&nbsp;&nbsp;&nbsp;CORS | React - The complete guide > Sending Http request |  | [L1503](../React/React.md#L1503) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Using async/await | React - The complete guide > Sending Http request | react, useState, useEffect | [L1511](../React/React.md#L1511) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Handling loading state | React - The complete guide > Sending Http request | react, useState, useEffect | [L1566](../React/React.md#L1566) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Handing http errors | React - The complete guide > Sending Http request | react, useState, useEffect | [L1603](../React/React.md#L1603) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Using http request body and using request method | React - The complete guide > Sending Http request |  | [L1657](../React/React.md#L1657) |
-| &nbsp;&nbsp;Building Custom React Hooks | React - The complete guide |  | [L1685](../React/React.md#L1685) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Rules of hooks | React - The complete guide > Building Custom React Hooks |  | [L1687](../React/React.md#L1687) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Creating custom hooks | React - The complete guide > Building Custom React Hooks | react, useEffect, useState, useFetch | [L1697](../React/React.md#L1697) |
-| &nbsp;&nbsp;Deploying React Apps | React - The complete guide |  | [L1738](../React/React.md#L1738) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Lazy loading | React - The complete guide > Deploying React Apps | *React.lazy*, *Suspense*, *code splitting* | [L1742](../React/React.md#L1742) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Building the App | React - The complete guide > Deploying React Apps |  | [L1784](../React/React.md#L1784) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Deployment | React - The complete guide > Deploying React Apps |  | [L1794](../React/React.md#L1794) |
-| &nbsp;&nbsp;Tanstack Query | React - The complete guide |  | [L1798](../React/React.md#L1798) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Installing | React - The complete guide > Tanstack Query |  | [L1800](../React/React.md#L1800) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Making a http GET request | React - The complete guide > Tanstack Query | @tanstack/react-query, QueryClientProvider, QueryClient, useQuery | [L1808](../React/React.md#L1808) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Using the caching feature | React - The complete guide > Tanstack Query |  | [L1864](../React/React.md#L1864) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Using the queryKey in queryFn | React - The complete guide > Tanstack Query | useQuery | [L1876](../React/React.md#L1876) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Aborting request | React - The complete guide > Tanstack Query | @tanstack/react-query, useQuery | [L1891](../React/React.md#L1891) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Disabling request | React - The complete guide > Tanstack Query | useRef, useState, useQuery | [L1931](../React/React.md#L1931) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Making a http POST request | React - The complete guide > Tanstack Query | @tanstack/react-query, QueryClientProvider, QueryClient, useMutation, useNavigate, useParams | [L1957](../React/React.md#L1957) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Disabling Automatic Refetching After Invalidations | React - The complete guide > Tanstack Query |  | [L2040](../React/React.md#L2040) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Optimistic Updating | React - The complete guide > Tanstack Query | react-router-dom, Link, useNavigate, useParams, useQuery, useMutation | [L2045](../React/React.md#L2045) |
+| &nbsp;&nbsp;&nbsp;&nbsp;child component | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L69](../React/React.md#L69) |
+| &nbsp;&nbsp;&nbsp;&nbsp;dynamic properties | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L101](../React/React.md#L101) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Properties | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L148](../React/React.md#L148) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Default property value | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L327](../React/React.md#L327) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Styling | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L342](../React/React.md#L342) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Event handling | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L360](../React/React.md#L360) |
+| &nbsp;&nbsp;&nbsp;&nbsp;State | React - The complete guide > React Essentials - Components, JSX, Props, State & More | react, useState, setArray | [L380](../React/React.md#L380) |
+| &nbsp;&nbsp;&nbsp;&nbsp;lifting the state up | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L444](../React/React.md#L444) |
+| &nbsp;&nbsp;&nbsp;&nbsp;controlled component | React - The complete guide > React Essentials - Components, JSX, Props, State & More | Demo, react, useState | [L449](../React/React.md#L449) |
+| &nbsp;&nbsp;&nbsp;&nbsp;CSS Classes | React - The complete guide > React Essentials - Components, JSX, Props, State & More |  | [L487](../React/React.md#L487) |
+| &nbsp;&nbsp;React Essentials - Deep Dive | React - The complete guide |  | [L503](../React/React.md#L503) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Avoiding using JSX | React - The complete guide > React Essentials - Deep Dive |  | [L505](../React/React.md#L505) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Fragment and empty elements | React - The complete guide > React Essentials - Deep Dive |  | [L510](../React/React.md#L510) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Forwarding props to wrapped elements | React - The complete guide > React Essentials - Deep Dive |  | [L536](../React/React.md#L536) |
+| &nbsp;&nbsp;Styling React Components | React - The complete guide |  | [L557](../React/React.md#L557) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Vanilla CSS Styles Are NOT Scoped To Components! | React - The complete guide > Styling React Components |  | [L559](../React/React.md#L559) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Styling React Apps with Inline Styles | React - The complete guide > Styling React Components |  | [L565](../React/React.md#L565) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Dynamic & Conditional Styling with CSS Files & CSS Classes | React - The complete guide > Styling React Components |  | [L588](../React/React.md#L588) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Scoping CSS Rules with CSS Modules | React - The complete guide > Styling React Components |  | [L592](../React/React.md#L592) |
+| &nbsp;&nbsp;&nbsp;&nbsp;The Styled-Component package | React - The complete guide > Styling React Components | styled-components, styled | [L621](../React/React.md#L621) |
+| &nbsp;&nbsp;Debugging React Application | React - The complete guide |  | [L734](../React/React.md#L734) |
+| &nbsp;&nbsp;&nbsp;&nbsp;StrictMode | React - The complete guide > Debugging React Application | react, StrictMode, react-dom/client, ReactDOM | [L736](../React/React.md#L736) |
+| &nbsp;&nbsp;Working with Refs and Portals | React - The complete guide |  | [L753](../React/React.md#L753) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Connecting & Accessing HTML Elements via Refs | React - The complete guide > Working with Refs and Portals | react, useState, useRef | [L755](../React/React.md#L755) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Storing members of components | React - The complete guide > Working with Refs and Portals | react, useRef | [L789](../React/React.md#L789) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Forwarding Refs to Custom Components | React - The complete guide > Working with Refs and Portals | react, useRef | [L814](../React/React.md#L814) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Refs vs State Values | React - The complete guide > Working with Refs and Portals |  | [L846](../React/React.md#L846) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Exposing Component APIs via the useImperativeHandle Hook | React - The complete guide > Working with Refs and Portals | react, useState, useRef, useImperativeHandle | [L854](../React/React.md#L854) |
+| &nbsp;&nbsp;React’s Context API & useReducer | React - The complete guide |  | [L908](../React/React.md#L908) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Understanding Prop Drilling | React - The complete guide > React’s Context API & useReducer | *prop drilling* | [L910](../React/React.md#L910) |
+| &nbsp;&nbsp;&nbsp;&nbsp;React’s Context API | React - The complete guide > React’s Context API & useReducer | react, createContext, useState, use | [L922](../React/React.md#L922) |
+| &nbsp;&nbsp;&nbsp;&nbsp;useReducer hook | React - The complete guide > React’s Context API & useReducer | react, createContext, useReducer | [L1070](../React/React.md#L1070) |
+| &nbsp;&nbsp;Handling side effects & working with useEffect hook | React - The complete guide |  | [L1126](../React/React.md#L1126) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Using useEffect for Handling (Some) Side Effects | React - The complete guide > Handling side effects & working with useEffect hook | react, useRef, useState, useEffect, react-dom, createPortal | [L1131](../React/React.md#L1131) |
+| &nbsp;&nbsp;&nbsp;&nbsp;useEffect dependencies | React - The complete guide > Handling side effects & working with useEffect hook | UseEffect | [L1222](../React/React.md#L1222) |
+| &nbsp;&nbsp;&nbsp;&nbsp;useEffect clean up function | React - The complete guide > Handling side effects & working with useEffect hook | react, useEffect, useState, *effect cleanup*, *teardown*, *unsubscribe* | [L1227](../React/React.md#L1227) |
+| &nbsp;&nbsp;&nbsp;&nbsp;useEffect not needed | React - The complete guide > Handling side effects & working with useEffect hook |  | [L1272](../React/React.md#L1272) |
+| &nbsp;&nbsp;&nbsp;&nbsp;useCallback | React - The complete guide > Handling side effects & working with useEffect hook | Demo, handlePick, Picker, useCallback, react, useState | [L1276](../React/React.md#L1276) |
+| &nbsp;&nbsp;A look behind the scene of React and optimization techniques | React - The complete guide |  | [L1318](../React/React.md#L1318) |
+| &nbsp;&nbsp;&nbsp;&nbsp;React Builds A Component Tree / How React Works Behind The Scenes | React - The complete guide > A look behind the scene of React and optimization techniques | react, useState | [L1320](../React/React.md#L1320) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Avoiding Component Function Executions with memo() | React - The complete guide > A look behind the scene of React and optimization techniques | react, useState, memo, *React.memo*, *memoized component* | [L1362](../React/React.md#L1362) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Understanding the useMemo() Hook | React - The complete guide > A look behind the scene of React and optimization techniques |  | [L1405](../React/React.md#L1405) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Introducing the React Compiler | React - The complete guide > A look behind the scene of React and optimization techniques |  | [L1409](../React/React.md#L1409) |
+| &nbsp;&nbsp;&nbsp;&nbsp;React Uses A Virtual DOM - Time To Explore It! | React - The complete guide > A look behind the scene of React and optimization techniques |  | [L1413](../React/React.md#L1413) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Why Keys Matter When Managing State! | React - The complete guide > A look behind the scene of React and optimization techniques | react, useState | [L1422](../React/React.md#L1422) |
+| &nbsp;&nbsp;&nbsp;&nbsp;State Scheduling & Batching | React - The complete guide > A look behind the scene of React and optimization techniques | *batching*, *functional state update* | [L1521](../React/React.md#L1521) |
+| &nbsp;&nbsp;Class-based component | React - The complete guide |  | [L1527](../React/React.md#L1527) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Error Boundaries | React - The complete guide > Class-based component | Grid, react, Component, ReactNode | [L1529](../React/React.md#L1529) |
+| &nbsp;&nbsp;Sending Http request | React - The complete guide |  | [L1566](../React/React.md#L1566) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Sending HTTP Requests via useEffect | React - The complete guide > Sending Http request | react, useState, useEffect | [L1568](../React/React.md#L1568) |
+| &nbsp;&nbsp;&nbsp;&nbsp;CORS | React - The complete guide > Sending Http request |  | [L1602](../React/React.md#L1602) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Using async/await | React - The complete guide > Sending Http request | react, useState, useEffect | [L1610](../React/React.md#L1610) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Handling loading state | React - The complete guide > Sending Http request | react, useState, useEffect | [L1665](../React/React.md#L1665) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Handing http errors | React - The complete guide > Sending Http request | react, useState, useEffect | [L1702](../React/React.md#L1702) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Using http request body and using request method | React - The complete guide > Sending Http request |  | [L1756](../React/React.md#L1756) |
+| &nbsp;&nbsp;Building Custom React Hooks | React - The complete guide |  | [L1784](../React/React.md#L1784) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Rules of hooks | React - The complete guide > Building Custom React Hooks |  | [L1786](../React/React.md#L1786) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Creating custom hooks | React - The complete guide > Building Custom React Hooks | react, useEffect, useState, useFetch | [L1796](../React/React.md#L1796) |
+| &nbsp;&nbsp;Deploying React Apps | React - The complete guide |  | [L1837](../React/React.md#L1837) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Lazy loading | React - The complete guide > Deploying React Apps | *React.lazy*, *Suspense*, *code splitting* | [L1841](../React/React.md#L1841) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Building the App | React - The complete guide > Deploying React Apps |  | [L1883](../React/React.md#L1883) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Deployment | React - The complete guide > Deploying React Apps |  | [L1893](../React/React.md#L1893) |
+| &nbsp;&nbsp;Tanstack Query | React - The complete guide |  | [L1897](../React/React.md#L1897) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Installing | React - The complete guide > Tanstack Query |  | [L1899](../React/React.md#L1899) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Making a http GET request | React - The complete guide > Tanstack Query | @tanstack/react-query, QueryClientProvider, QueryClient, useQuery | [L1907](../React/React.md#L1907) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Using the caching feature | React - The complete guide > Tanstack Query |  | [L1963](../React/React.md#L1963) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Using the queryKey in queryFn | React - The complete guide > Tanstack Query | useQuery | [L1975](../React/React.md#L1975) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Aborting request | React - The complete guide > Tanstack Query | @tanstack/react-query, useQuery | [L1990](../React/React.md#L1990) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Disabling request | React - The complete guide > Tanstack Query | useRef, useState, useQuery | [L2030](../React/React.md#L2030) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Making a http POST request | React - The complete guide > Tanstack Query | @tanstack/react-query, QueryClientProvider, QueryClient, useMutation, useNavigate, useParams | [L2056](../React/React.md#L2056) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Disabling Automatic Refetching After Invalidations | React - The complete guide > Tanstack Query |  | [L2141](../React/React.md#L2141) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Optimistic Updating | React - The complete guide > Tanstack Query | react-router-dom, Link, useNavigate, useParams, useQuery, useMutation | [L2146](../React/React.md#L2146) |
 
 ## Typescript/Typescript.md
 
@@ -164,78 +203,79 @@ content; *aliases* (in italics) come from `aliases.json`.
 | &nbsp;&nbsp;Working with Types & Exploring Built-in Types | TypeScript Basics & Basic Types |  | [L23](../Typescript/Typescript.md#L23) |
 | &nbsp;&nbsp;Type Inference vs Type Assignment | TypeScript Basics & Basic Types |  | [L32](../Typescript/Typescript.md#L32) |
 | &nbsp;&nbsp;Assigning Types to Functions | TypeScript Basics & Basic Types |  | [L41](../Typescript/Typescript.md#L41) |
-| &nbsp;&nbsp;The "any" Type | TypeScript Basics & Basic Types |  | [L53](../Typescript/Typescript.md#L53) |
-| &nbsp;&nbsp;Understanding Union Types | TypeScript Basics & Basic Types |  | [L62](../Typescript/Typescript.md#L62) |
-| &nbsp;&nbsp;Arrays & Types | TypeScript Basics & Basic Types |  | [L71](../Typescript/Typescript.md#L71) |
-| &nbsp;&nbsp;Tuples | TypeScript Basics & Basic Types |  | [L89](../Typescript/Typescript.md#L89) |
-| &nbsp;&nbsp;Object types | TypeScript Basics & Basic Types |  | [L99](../Typescript/Typescript.md#L99) |
-| &nbsp;&nbsp;The "Must Not Be Null" Type | TypeScript Basics & Basic Types |  | [L110](../Typescript/Typescript.md#L110) |
-| &nbsp;&nbsp;Flexible Objects with the Record Type | TypeScript Basics & Basic Types |  | [L122](../Typescript/Typescript.md#L122) |
-| &nbsp;&nbsp;Working with Enums | TypeScript Basics & Basic Types |  | [L138](../Typescript/Typescript.md#L138) |
-| &nbsp;&nbsp;Being Specific with Literal Types | TypeScript Basics & Basic Types |  | [L162](../Typescript/Typescript.md#L162) |
-| &nbsp;&nbsp;The "never" Type | TypeScript Basics & Basic Types |  | [L177](../Typescript/Typescript.md#L177) |
-| &nbsp;&nbsp;null & undefined - Special Types | TypeScript Basics & Basic Types |  | [L190](../Typescript/Typescript.md#L190) |
-| &nbsp;&nbsp;Forced "Not Null" | TypeScript Basics & Basic Types | *non-null assertion*, *! operator* | [L201](../Typescript/Typescript.md#L201) |
-| &nbsp;&nbsp;Type casting | TypeScript Basics & Basic Types |  | [L217](../Typescript/Typescript.md#L217) |
-| &nbsp;&nbsp;The "unknown" Type | TypeScript Basics & Basic Types |  | [L234](../Typescript/Typescript.md#L234) |
-| &nbsp;&nbsp;Optional Values | TypeScript Basics & Basic Types |  | [L238](../Typescript/Typescript.md#L238) |
-| &nbsp;&nbsp;Rest Parameters | TypeScript Basics & Basic Types |  | [L257](../Typescript/Typescript.md#L257) |
-| &nbsp;&nbsp;Readonly properties | TypeScript Basics & Basic Types |  | [L287](../Typescript/Typescript.md#L287) |
-| The TypeScript Compiler |  |  | [L306](../Typescript/Typescript.md#L306) |
-| Classes and Interfaces |  |  | [L349](../Typescript/Typescript.md#L349) |
-| &nbsp;&nbsp;Classes | Classes and Interfaces |  | [L351](../Typescript/Typescript.md#L351) |
-| &nbsp;&nbsp;Inheritance | Classes and Interfaces |  | [L444](../Typescript/Typescript.md#L444) |
-| &nbsp;&nbsp;Interfaces | Classes and Interfaces |  | [L494](../Typescript/Typescript.md#L494) |
-| Advanced Types |  |  | [L595](../Typescript/Typescript.md#L595) |
-| &nbsp;&nbsp;Intersection type with & | Advanced Types |  | [L597](../Typescript/Typescript.md#L597) |
-| &nbsp;&nbsp;Type guard | Advanced Types |  | [L621](../Typescript/Typescript.md#L621) |
-| &nbsp;&nbsp;&nbsp;&nbsp;in operator | Advanced Types > Type guard |  | [L625](../Typescript/Typescript.md#L625) |
-| &nbsp;&nbsp;&nbsp;&nbsp;discriminating union | Advanced Types > Type guard | *discriminated union*, *tagged union* | [L652](../Typescript/Typescript.md#L652) |
-| &nbsp;&nbsp;&nbsp;&nbsp;class and instanceof | Advanced Types > Type guard |  | [L680](../Typescript/Typescript.md#L680) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Type predicate | Advanced Types > Type guard | *user-defined type guard*, *is keyword* | [L717](../Typescript/Typescript.md#L717) |
-| &nbsp;&nbsp;&nbsp;&nbsp;Function overload | Advanced Types > Type guard |  | [L746](../Typescript/Typescript.md#L746) |
-| &nbsp;&nbsp;Index Types | Advanced Types |  | [L780](../Typescript/Typescript.md#L780) |
-| &nbsp;&nbsp;Constant type with “as const” | Advanced Types |  | [L795](../Typescript/Typescript.md#L795) |
-| &nbsp;&nbsp;the satisfies keyword | Advanced Types |  | [L807](../Typescript/Typescript.md#L807) |
-| Generic Types |  |  | [L839](../Typescript/Typescript.md#L839) |
-| &nbsp;&nbsp;Creating and using generic type | Generic Types |  | [L841](../Typescript/Typescript.md#L841) |
-| &nbsp;&nbsp;Generic function and inference | Generic Types |  | [L859](../Typescript/Typescript.md#L859) |
-| &nbsp;&nbsp;extends keyword | Generic Types |  | [L870](../Typescript/Typescript.md#L870) |
-| &nbsp;&nbsp;Generic class | Generic Types |  | [L883](../Typescript/Typescript.md#L883) |
-| &nbsp;&nbsp;Full Example | Generic Types |  | [L900](../Typescript/Typescript.md#L900) |
-| Deriving Types from Types |  |  | [L946](../Typescript/Typescript.md#L946) |
-| &nbsp;&nbsp;Types from variables with typeof | Deriving Types from Types |  | [L948](../Typescript/Typescript.md#L948) |
-| &nbsp;&nbsp;Types from Type properties with keyof | Deriving Types from Types |  | [L971](../Typescript/Typescript.md#L971) |
-| &nbsp;&nbsp;Deriving sub types | Deriving Types from Types |  | [L995](../Typescript/Typescript.md#L995) |
-| &nbsp;&nbsp;Mapped types: deriving properties for type properties | Deriving Types from Types |  | [L1010](../Typescript/Typescript.md#L1010) |
-| &nbsp;&nbsp;Template literal types | Deriving Types from Types |  | [L1096](../Typescript/Typescript.md#L1096) |
-| &nbsp;&nbsp;Conditional types | Deriving Types from Types |  | [L1129](../Typescript/Typescript.md#L1129) |
-| &nbsp;&nbsp;Typescript utility types | Deriving Types from Types | *Partial*, *Pick*, *Omit*, *Required*, *ReturnType* | [L1163](../Typescript/Typescript.md#L1163) |
-| JS Decorator |  |  | [L1168](../Typescript/Typescript.md#L1168) |
-| &nbsp;&nbsp;Class decorator | JS Decorator |  | [L1174](../Typescript/Typescript.md#L1174) |
-| &nbsp;&nbsp;Method decorator | JS Decorator |  | [L1229](../Typescript/Typescript.md#L1229) |
-| &nbsp;&nbsp;Field operator | JS Decorator |  | [L1340](../Typescript/Typescript.md#L1340) |
-| &nbsp;&nbsp;Decorator Factory | JS Decorator |  | [L1370](../Typescript/Typescript.md#L1370) |
-| TS Experimental Decorator |  |  | [L1396](../Typescript/Typescript.md#L1396) |
-| Namespaces and Modules |  |  | [L1406](../Typescript/Typescript.md#L1406) |
-| &nbsp;&nbsp;Namespaces | Namespaces and Modules |  | [L1410](../Typescript/Typescript.md#L1410) |
-| &nbsp;&nbsp;Modules | Namespaces and Modules |  | [L1436](../Typescript/Typescript.md#L1436) |
-| Typescript projects with Vite |  |  | [L1507](../Typescript/Typescript.md#L1507) |
-| Webpack and Typescript |  |  | [L1522](../Typescript/Typescript.md#L1522) |
-| Third party libraries |  |  | [L1526](../Typescript/Typescript.md#L1526) |
-| &nbsp;&nbsp;Using JS libraries | Third party libraries | lodash, _ | [L1528](../Typescript/Typescript.md#L1528) |
-| &nbsp;&nbsp;Using TS libraries | Third party libraries | zod, z, node:fs, fs, axios | [L1554](../Typescript/Typescript.md#L1554) |
-| React and Typescript |  |  | [L1615](../Typescript/Typescript.md#L1615) |
-| &nbsp;&nbsp;Starting a project with Vite | React and Typescript |  | [L1617](../Typescript/Typescript.md#L1617) |
-| &nbsp;&nbsp;Component props | React and Typescript |  | [L1631](../Typescript/Typescript.md#L1631) |
-| &nbsp;&nbsp;Children props | React and Typescript | react, ReactNode | [L1667](../Typescript/Typescript.md#L1667) |
-| &nbsp;&nbsp;Component as Functional Component (FC) | React and Typescript | react, FC | [L1709](../Typescript/Typescript.md#L1709) |
-| &nbsp;&nbsp;React UseState | React and Typescript | react, useState | [L1747](../Typescript/Typescript.md#L1747) |
-| &nbsp;&nbsp;React UseRef | React and Typescript | react, useRef, FormEvent | [L1782](../Typescript/Typescript.md#L1782) |
-| NodeJs and Typescript |  |  | [L1826](../Typescript/Typescript.md#L1826) |
-| &nbsp;&nbsp;Initializing the project | NodeJs and Typescript |  | [L1828](../Typescript/Typescript.md#L1828) |
-| &nbsp;&nbsp;Making a basic server | NodeJs and Typescript | node:http, createServer | [L1874](../Typescript/Typescript.md#L1874) |
-| &nbsp;&nbsp;Adding endpoints | NodeJs and Typescript | express | [L1895](../Typescript/Typescript.md#L1895) |
-| &nbsp;&nbsp;Testing the Server | NodeJs and Typescript |  | [L1977](../Typescript/Typescript.md#L1977) |
-| &nbsp;&nbsp;Running typescript code with Node js | NodeJs and Typescript |  | [L1996](../Typescript/Typescript.md#L1996) |
+| &nbsp;&nbsp;function forwarding arguments | TypeScript Basics & Basic Types | map | [L53](../Typescript/Typescript.md#L53) |
+| &nbsp;&nbsp;The "any" Type | TypeScript Basics & Basic Types |  | [L67](../Typescript/Typescript.md#L67) |
+| &nbsp;&nbsp;Understanding Union Types | TypeScript Basics & Basic Types |  | [L76](../Typescript/Typescript.md#L76) |
+| &nbsp;&nbsp;Arrays & Types | TypeScript Basics & Basic Types |  | [L85](../Typescript/Typescript.md#L85) |
+| &nbsp;&nbsp;Tuples | TypeScript Basics & Basic Types |  | [L103](../Typescript/Typescript.md#L103) |
+| &nbsp;&nbsp;Object types | TypeScript Basics & Basic Types |  | [L113](../Typescript/Typescript.md#L113) |
+| &nbsp;&nbsp;The "Must Not Be Null" Type | TypeScript Basics & Basic Types |  | [L124](../Typescript/Typescript.md#L124) |
+| &nbsp;&nbsp;Flexible Objects with the Record Type | TypeScript Basics & Basic Types |  | [L136](../Typescript/Typescript.md#L136) |
+| &nbsp;&nbsp;Working with Enums | TypeScript Basics & Basic Types |  | [L152](../Typescript/Typescript.md#L152) |
+| &nbsp;&nbsp;Being Specific with Literal Types | TypeScript Basics & Basic Types |  | [L176](../Typescript/Typescript.md#L176) |
+| &nbsp;&nbsp;The "never" Type | TypeScript Basics & Basic Types |  | [L191](../Typescript/Typescript.md#L191) |
+| &nbsp;&nbsp;null & undefined - Special Types | TypeScript Basics & Basic Types |  | [L204](../Typescript/Typescript.md#L204) |
+| &nbsp;&nbsp;Forced "Not Null" | TypeScript Basics & Basic Types | *non-null assertion*, *! operator* | [L215](../Typescript/Typescript.md#L215) |
+| &nbsp;&nbsp;Type casting | TypeScript Basics & Basic Types |  | [L231](../Typescript/Typescript.md#L231) |
+| &nbsp;&nbsp;The "unknown" Type | TypeScript Basics & Basic Types |  | [L248](../Typescript/Typescript.md#L248) |
+| &nbsp;&nbsp;Optional Values | TypeScript Basics & Basic Types |  | [L252](../Typescript/Typescript.md#L252) |
+| &nbsp;&nbsp;Rest Parameters | TypeScript Basics & Basic Types |  | [L271](../Typescript/Typescript.md#L271) |
+| &nbsp;&nbsp;Readonly properties | TypeScript Basics & Basic Types |  | [L301](../Typescript/Typescript.md#L301) |
+| The TypeScript Compiler |  |  | [L320](../Typescript/Typescript.md#L320) |
+| Classes and Interfaces |  |  | [L363](../Typescript/Typescript.md#L363) |
+| &nbsp;&nbsp;Classes | Classes and Interfaces |  | [L365](../Typescript/Typescript.md#L365) |
+| &nbsp;&nbsp;Inheritance | Classes and Interfaces |  | [L461](../Typescript/Typescript.md#L461) |
+| &nbsp;&nbsp;Interfaces | Classes and Interfaces |  | [L517](../Typescript/Typescript.md#L517) |
+| Advanced Types |  |  | [L627](../Typescript/Typescript.md#L627) |
+| &nbsp;&nbsp;Intersection type with & | Advanced Types |  | [L629](../Typescript/Typescript.md#L629) |
+| &nbsp;&nbsp;Type guard | Advanced Types |  | [L653](../Typescript/Typescript.md#L653) |
+| &nbsp;&nbsp;&nbsp;&nbsp;in operator | Advanced Types > Type guard |  | [L657](../Typescript/Typescript.md#L657) |
+| &nbsp;&nbsp;&nbsp;&nbsp;discriminating union | Advanced Types > Type guard | *discriminated union*, *tagged union* | [L684](../Typescript/Typescript.md#L684) |
+| &nbsp;&nbsp;&nbsp;&nbsp;class and instanceof | Advanced Types > Type guard |  | [L712](../Typescript/Typescript.md#L712) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Type predicate | Advanced Types > Type guard | *user-defined type guard*, *is keyword* | [L749](../Typescript/Typescript.md#L749) |
+| &nbsp;&nbsp;&nbsp;&nbsp;Function overload | Advanced Types > Type guard |  | [L778](../Typescript/Typescript.md#L778) |
+| &nbsp;&nbsp;Index Types | Advanced Types |  | [L812](../Typescript/Typescript.md#L812) |
+| &nbsp;&nbsp;Constant type with “as const” | Advanced Types |  | [L827](../Typescript/Typescript.md#L827) |
+| &nbsp;&nbsp;the satisfies keyword | Advanced Types |  | [L839](../Typescript/Typescript.md#L839) |
+| Generic Types |  |  | [L871](../Typescript/Typescript.md#L871) |
+| &nbsp;&nbsp;Creating and using generic type | Generic Types |  | [L873](../Typescript/Typescript.md#L873) |
+| &nbsp;&nbsp;Generic function and inference | Generic Types |  | [L891](../Typescript/Typescript.md#L891) |
+| &nbsp;&nbsp;extends keyword | Generic Types |  | [L902](../Typescript/Typescript.md#L902) |
+| &nbsp;&nbsp;Generic class | Generic Types |  | [L915](../Typescript/Typescript.md#L915) |
+| &nbsp;&nbsp;Full Example | Generic Types |  | [L932](../Typescript/Typescript.md#L932) |
+| Deriving Types from Types |  |  | [L978](../Typescript/Typescript.md#L978) |
+| &nbsp;&nbsp;Types from variables with typeof | Deriving Types from Types |  | [L980](../Typescript/Typescript.md#L980) |
+| &nbsp;&nbsp;Types from Type properties with keyof | Deriving Types from Types |  | [L1003](../Typescript/Typescript.md#L1003) |
+| &nbsp;&nbsp;Deriving sub types | Deriving Types from Types |  | [L1027](../Typescript/Typescript.md#L1027) |
+| &nbsp;&nbsp;Mapped types: deriving properties for type properties | Deriving Types from Types |  | [L1042](../Typescript/Typescript.md#L1042) |
+| &nbsp;&nbsp;Template literal types | Deriving Types from Types |  | [L1127](../Typescript/Typescript.md#L1127) |
+| &nbsp;&nbsp;Conditional types | Deriving Types from Types |  | [L1160](../Typescript/Typescript.md#L1160) |
+| &nbsp;&nbsp;Typescript utility types | Deriving Types from Types | *Partial*, *Pick*, *Omit*, *Required*, *ReturnType* | [L1194](../Typescript/Typescript.md#L1194) |
+| JS Decorator |  |  | [L1199](../Typescript/Typescript.md#L1199) |
+| &nbsp;&nbsp;Class decorator | JS Decorator |  | [L1205](../Typescript/Typescript.md#L1205) |
+| &nbsp;&nbsp;Method decorator | JS Decorator |  | [L1254](../Typescript/Typescript.md#L1254) |
+| &nbsp;&nbsp;Field operator | JS Decorator |  | [L1365](../Typescript/Typescript.md#L1365) |
+| &nbsp;&nbsp;Decorator Factory | JS Decorator |  | [L1395](../Typescript/Typescript.md#L1395) |
+| TS Experimental Decorator |  |  | [L1421](../Typescript/Typescript.md#L1421) |
+| Namespaces and Modules |  |  | [L1431](../Typescript/Typescript.md#L1431) |
+| &nbsp;&nbsp;Namespaces | Namespaces and Modules |  | [L1435](../Typescript/Typescript.md#L1435) |
+| &nbsp;&nbsp;Modules | Namespaces and Modules |  | [L1461](../Typescript/Typescript.md#L1461) |
+| Typescript projects with Vite |  |  | [L1532](../Typescript/Typescript.md#L1532) |
+| Webpack and Typescript |  |  | [L1547](../Typescript/Typescript.md#L1547) |
+| Third party libraries |  |  | [L1551](../Typescript/Typescript.md#L1551) |
+| &nbsp;&nbsp;Using JS libraries | Third party libraries | lodash, _ | [L1553](../Typescript/Typescript.md#L1553) |
+| &nbsp;&nbsp;Using TS libraries | Third party libraries | zod, z, node:fs, fs, axios | [L1579](../Typescript/Typescript.md#L1579) |
+| React and Typescript |  |  | [L1640](../Typescript/Typescript.md#L1640) |
+| &nbsp;&nbsp;Starting a project with Vite | React and Typescript |  | [L1642](../Typescript/Typescript.md#L1642) |
+| &nbsp;&nbsp;Component props | React and Typescript |  | [L1656](../Typescript/Typescript.md#L1656) |
+| &nbsp;&nbsp;Children props | React and Typescript | react, ReactNode | [L1692](../Typescript/Typescript.md#L1692) |
+| &nbsp;&nbsp;Component as Functional Component (FC) | React and Typescript | react, FC | [L1734](../Typescript/Typescript.md#L1734) |
+| &nbsp;&nbsp;React UseState | React and Typescript | react, useState | [L1772](../Typescript/Typescript.md#L1772) |
+| &nbsp;&nbsp;React UseRef | React and Typescript | react, useRef, FormEvent | [L1807](../Typescript/Typescript.md#L1807) |
+| NodeJs and Typescript |  |  | [L1851](../Typescript/Typescript.md#L1851) |
+| &nbsp;&nbsp;Initializing the project | NodeJs and Typescript |  | [L1853](../Typescript/Typescript.md#L1853) |
+| &nbsp;&nbsp;Making a basic server | NodeJs and Typescript | node:http, createServer | [L1899](../Typescript/Typescript.md#L1899) |
+| &nbsp;&nbsp;Adding endpoints | NodeJs and Typescript | express | [L1920](../Typescript/Typescript.md#L1920) |
+| &nbsp;&nbsp;Testing the Server | NodeJs and Typescript |  | [L2000](../Typescript/Typescript.md#L2000) |
+| &nbsp;&nbsp;Running typescript code with Node js | NodeJs and Typescript | express, NextFunction, Request, Response | [L2019](../Typescript/Typescript.md#L2019) |
 
