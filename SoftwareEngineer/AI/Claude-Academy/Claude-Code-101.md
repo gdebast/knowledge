@@ -94,4 +94,46 @@ Once the plan is validated, use it to let Claude code it. When coding, it is imp
 
 ## Review and Commit
 
-Before making a PR, we can make use of the skill `/code-review`.
+Before making a PR, we can make use of the skill `/code-review`. This pops a new agent with a fresh context which will look at the commits which are not in `origin/main`. We can add an effort level to the command. `/code-review low` reports only the findings it's most sure of, so you see fewer false alarms. `/code-review high` casts a wider net, so it may include findings it's less sure of.
+
+We can use `/rewind` to roll back the files Claude edited with its file editing tools in your conversation. However, if Claude uses shell commands (bash or PowerShell command, like git commands), it will not be able to rewind.
+
+# The CLAUDE.md file
+
+This files contains the knowledge of a project, and is loaded in the context at every session. In can be created with `/init` but it is recommended to start without CLAUDE.md and add information based on the errors the model does.
+
+There are the project and User-level CLAUDE.md. The first one lives and is shared in the repository, and the later is local (for instance in `C:\Users\GDB\.claude\`).
+
+# Subagents
+
+Claude spawns a subagent to handle a task like "explore this codebase for me." The subagent runs in parallel with its own context window, does all the exploration work, and once finished, summarizes its findings and returns that summary back to Claude.
+
+subagents can be made in `.claude/agents` folder. They can be referred to the main context so they are used to make subtask. For instance, we can make a subagent to review code.
+
+Keeping your context window clean is one of the best ways to stay productive with Claude Code. With subagents, you can run an agent in the background to handle the heavy lifting and return just the answer to your main context window.
+
+# Skills
+
+Skills are md file explaining how to perform a task. They are located in `.claude/skills/<SKILL_NAME>/SKILL.md`. The main session knows the existence of the skills but only loads it front-page.
+
+# Hooks
+
+Hooks are deterministic command run after or before Claude actions. They are placed in `.claude/settings.json`, in the `hooks` property. For instance, this hook write a log each time Claude edit a file.
+
+```json
+{
+ "hooks": {
+  "PostToolUse": [
+   {
+    "matcher": "Edit",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "echo DONE GATIEN >> test_hook.log"
+     }
+    ]
+   }
+  ]
+ }
+}
+```
