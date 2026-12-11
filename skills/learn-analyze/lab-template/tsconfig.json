@@ -8,7 +8,15 @@
     "strict": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["vite/client"]
+    "types": ["vite/client", "node"]
   },
-  "include": ["src", "vite.config.ts"]
+  "include": [
+    "src",
+    "tests",
+    "tests-ct",
+    "playwright",
+    "vite.config.ts",
+    "playwright.config.ts",
+    "playwright-ct.config.ts"
+  ]
 }
