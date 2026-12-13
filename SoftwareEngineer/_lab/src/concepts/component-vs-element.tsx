@@ -14,7 +14,7 @@
  *   components/PlanningViewErrorFallback/PlanningViewErrorFallback.tsx:10,12
  * Run: npm run dev in _lab, then pick "component-vs-element".
  */
-import { useState, type ComponentType, type ReactNode } from 'react';
+import { useState, type ComponentType, type ReactNode } from "react";
 
 function Loading() {
   return <p>Loading...</p>;
@@ -22,7 +22,7 @@ function Loading() {
 
 function Counter({ start }: { start: number }) {
   const [count, setCount] = useState(start); // a hook: belongs to whoever "renders" Counter
-  return <button onClick={() => setCount(c => c + 1)}>count: {count}</button>;
+  return <button onClick={() => setCount((c) => c + 1)}>count: {count}</button>;
 }
 
 // Like react-error-boundary's FallbackComponent prop: it wants a component (the function).
@@ -38,12 +38,13 @@ export default function Demo() {
   const [isShown, setIsShown] = useState(true);
   return (
     <>
-      <Slot Fallback={Fallback} /> {/* TRY: pass `Fallback={<Fallback />}` - why is it refused? */}
+      <Slot Fallback={Fallback} />{" "}
+      {/* TRY: pass `Fallback={<Fallback />}` - why is it refused? */}
       <Counter start={5} />
       {/* TRY: replace the line below by `{isShown && Counter({ start: 1 })}`, click "toggle" twice.
           Predict first: whose hook list changes size? Check the console. */}
       {isShown && <Counter start={1} />}
-      <button onClick={() => setIsShown(s => !s)}>toggle</button>
+      <button onClick={() => setIsShown((s) => !s)}>toggle</button>
     </>
   );
 }

@@ -38,15 +38,20 @@ test.describe("accessible name & listbox", () => {
 
   test("aria-label wins over the text content", async ({ page }) => {
     // TRY: use { name: "Bucket horizon" } instead. Predict: found? Then run.
-    const trigger = page.getByRole("button", { name: "toggle select" }).filter({ hasText: "Bucket horizon" });
+    const trigger = page
+      .getByRole("button", { name: "toggle select" })
+      .filter({ hasText: "Bucket horizon" });
     // TRY: delete the .filter(...) -> strict mode violation (2 buttons share the name).
     await expect(trigger).toHaveText("Bucket horizon: Weekly");
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await expect(page.getByRole("option", { name: "Weekly", exact: true })).toHaveAttribute("aria-selected", "true");
+    await expect(
+      page.getByRole("option", { name: "Weekly", exact: true }),
+    ).toHaveAttribute("aria-selected", "true");
   });
 
   test("hidden options are not in the accessibility tree", async ({ page }) => {
+    await page.pause();
     await expect(page.getByRole("option")).toHaveCount(0);
     // TRY: page.getByRole("option", { includeHidden: true }) - how many now?
     await page.getByRole("button", { name: "toggle select" }).first().click();

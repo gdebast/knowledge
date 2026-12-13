@@ -324,6 +324,39 @@ export default function Tabs({ children, buttons, ButtonsContainer }) {
 </Tabs>
 ```
 
+### Default boolean property
+
+If a boolean value is not set in a props component, but the property is given, the default is `true`.
+
+For instance, in the following example, the `isMuted` is optional. "shorthand" badge will display `true` in isHighlighted and isMuted. "omitted optional" badge will display `undefined` in isMuted.
+
+```tsx
+type BadgeProps = {
+  label: string;
+  isHighlighted: boolean; // required
+  isMuted?: boolean; // optional -> may be undefined
+};
+
+function Badge({ label, isHighlighted, isMuted }: BadgeProps) {
+  return (
+    <li>
+      {label}: isHighlighted = {String(isHighlighted)}, isMuted ={" "}
+      {String(isMuted)}
+    </li>
+  );
+}
+
+export default function App() {
+  return (
+    <ul>
+      <Badge label="shorthand" isHighlighted isMuted />
+      <Badge label="explicit" isHighlighted={true} isMuted={false} />
+      <Badge label="omitted optional" isHighlighted={false} />
+    </ul>
+  );
+}
+```
+
 ### Default property value
 
 With the \= after the property name, we can declare a default value to it.
@@ -506,6 +539,33 @@ export default function TabButton({ children, onClick, isActive }) {
 
 It is possible to use the static method React.createElement that output jsx element:  
 ![](./React_images/image6.png)
+
+### Component versus Node
+
+`ComponentType` is the type of the function returning a `ReactNode`. `ReactNode` is the rendered html node.
+
+For instance, Slot asks for a `ComponentType` in its props. Slot will render it to produce a `ReactNode`.
+
+```tsx
+import { type ComponentType, type ReactNode } from "react";
+
+type SlotProps = { FallbackComponent: ComponentType };
+function Slot({ FallbackComponent }: SlotProps): ReactNode {
+  return <FallbackComponent />;
+}
+
+function Fallback(): ReactNode {
+  return <p>Loading...</p>;
+}
+
+export default function Demo() {
+  return (
+    <>
+      <Slot FallbackComponent={Fallback} />
+    </>
+  );
+}
+```
 
 ### Fragment and empty elements
 
