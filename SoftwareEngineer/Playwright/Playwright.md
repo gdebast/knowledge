@@ -81,7 +81,7 @@ npx eslint --init
 
 # Core Concepts Browser, Context, Page, Fixtures
 
-## Fixtures \- Page, Context, Browser
+## Fixtures - Page, Context, Browser
 
 A **page** is a fresh tab in a fresh browser and is only accessible in the test:
 
@@ -455,6 +455,88 @@ test.describe("sample suite", () => {
 
  test("test getByRole", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Submit form" })).toBeVisible();
+ });
+});
+```
+
+## How the name in getByRole is given.
+
+The name is computed in priority order:
+
+1. firs the property `aria-labelledby` is used
+2. then `aria-label`
+3. the text content.
+
+In the following test, if we would change the name by "Bucket horizon", the test would fail:
+
+```ts
+import { expect, test } from "@playwright/test";
+
+const html = `
+  <div>
+    <button aria-label="toggle select" aria-expanded="false">Bucket horizon: Weekly</button>
+  </div>`;
+
+test.describe("accessible name, () => {
+ test.beforeEach(async ({ page }) => page.setContent(html));
+
+ test("aria-label wins over the text content", async ({ page }) => {
+  const trigger = page.getByRole("button", { name: "toggle select" });
+  await expect(trigger).toHaveText("Bucket horizon: Weekly");
+ });
+});
+```
+
+## hidden elements.
+
+By default, Locator do not find the hidden DOM element unless the `includeHidden` property is set to true.
+
+In the following example, the count of option is indeed 0 but would 3 if the locator would have been `page.getByRole("option",{ includeHidden: true })`
+
+```ts
+import { expect, test } from "@playwright/test";
+
+const html = `
+  <div >
+    <div role="listbox" hidden>
+      <div role="option" aria-selected="false">10 Days</div>
+      <div role="option" aria-selected="true">Weekly</div>
+      <div role="option" aria-disabled="true">BAD</div>
+    </div>
+  </div>`;
+
+test.describe("accessible name & listbox", () => {
+ test.beforeEach(async ({ page }) => page.setContent(html));
+
+ test("hidden options are not in the accessibility tree", async ({ page }) => {
+  await expect(page.getByRole("option")).toHaveCount(0);
+ });
+});
+```
+
+## name and case sensitivity
+
+By default, the actual name of the DOM element should only contain the name of the locator, unless `exact` property is set to true. With this property, the Locator name has to match exactly the DOM element accessible name.
+
+The following test finds two options because two have the letter a inside. If the Locator `page.getByRole("option", { name: "a", exact:true })` would have been, used, 0 option would have been found.
+
+```ts
+import { expect, test } from "@playwright/test";
+
+const html = `
+  <div >
+    <div role="listbox">
+      <div role="option" aria-selected="false">10 Days</div>
+      <div role="option" aria-selected="true">Weekly</div>
+      <div role="option" aria-disabled="true">BAD</div>
+    </div>
+  </div>>`;
+
+test.describe("accessible name & listbox", () => {
+ test.beforeEach(async ({ page }) => page.setContent(html));
+
+ test("Exact name", async ({ page }) => {
+  await expect(page.getByRole("option", { name: "a" })).toHaveCount(2);
  });
 });
 ```

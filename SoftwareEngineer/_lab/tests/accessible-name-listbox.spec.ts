@@ -51,11 +51,10 @@ test.describe("accessible name & listbox", () => {
   });
 
   test("hidden options are not in the accessibility tree", async ({ page }) => {
-    await page.pause();
     await expect(page.getByRole("option")).toHaveCount(0);
     // TRY: page.getByRole("option", { includeHidden: true }) - how many now?
     await page.getByRole("button", { name: "toggle select" }).first().click();
-    await expect(page.getByRole("option")).toHaveCount(3);
+    await expect(page.getByRole("option", { name: "a",exact:true })).toHaveCount(0);
     // TRY: count getByRole("option", { name: "a" }). Predict which ones match, then add exact: true.
   });
 });
