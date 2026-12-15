@@ -14,25 +14,25 @@
  *   bucket-horizon-selection/BucketHorizonSelection.story.tsx:81
  * Run: npx tsx src/concepts/arrow-return-object-literal.ts   (types: npx tsc --noEmit)
  */
-type ServerStatusError = { status: number; error: { code: string; message: string } };
+type ServerError = { status: number; error: { code: string; message: string } };
 
 // 1. Return-type annotation: the literal is checked, no variable needed.
-function makeError(): ServerStatusError {
-  return { status: 400, error: { code: 'BAD', message: 'Wrong id' } };
+function makeError(): ServerError {
+  return { status: 400, error: { code: 'BAD', message: 'Wrong id from makeError' } };
 }
 
 // 2. Same thing as an arrow function: note the ( ) around the object.
-const makeErrorArrow = (): ServerStatusError => ({ status: 400, error: { code: 'BAD', message: 'Wrong id' } });
+const makeErrorArrow = (): ServerError => ({ status: 400, error: { code: 'BAD', message: 'Wrong id from makeErrorArrow' } });
 
 // 3. No function at all: check a single expression with satisfies.
 try {
-  throw { status: 400, error: { code: 'BAD', message: 'Wrong id' } } satisfies ServerStatusError;
+  throw makeError();
 } catch (e) {
   console.log('caught', e);
 }
 
 // 4. `as` compiles even though `error` is missing. Runtime: undefined.error -> crash.
-const lie = { status: 400 } as ServerStatusError;
+const lie = { status: 400 } as ServerError;
 
 console.log(makeError(), makeErrorArrow(), lie.error?.code);
 

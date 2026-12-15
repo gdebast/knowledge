@@ -32,6 +32,8 @@ const thrownValues: unknown[] = [
   'just a string',
 ];
 
+console.log(isServerStatusError(new WebApiError(404, { code: 'NOT_FOUND', message: 'class instance' }))); // true
+
 for (const value of thrownValues) {
   try {
     throw value;

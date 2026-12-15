@@ -201,7 +201,7 @@ const add: Logger = function (a: string): never {
 };
 ```
 
-## null & undefined \- Special Types
+## null & undefined - Special Types
 
 We can tell that a variable contains only null or undefined by specifying its type as null or undefined. This is not very useful but in combination with another type, in a union, it means the variable is either a type or null/undefined:
 
@@ -251,7 +251,7 @@ unknown is a type which tells that the variable type is unknown (like any) but i
 
 ## Optional Values
 
-Optional type means that it may be undefined. We mark it with a question mark after the variable name.
+Optional type means that it may be undefined. We mark it with a question mark `?` after the variable name.
 
 ```ts
 function log(message?: string): void {
@@ -315,6 +315,22 @@ const gatien: User = {
 
 gatien.age = 39;
 gatien.name = "mathilde"; // compiler error
+```
+
+## throw-try-catch
+
+In typescript it is fine to throw a type instance as exception:
+
+```ts
+type ServerError = { status: number; error: { code: string; message: string } };
+function makeError(): ServerError {
+ return { status: 400, error: { code: "BAD", message: "Wrong id from makeError" } };
+}
+try {
+ throw makeError();
+} catch (e) {
+ console.log("caught", e);
+}
 ```
 
 # The TypeScript Compiler
@@ -748,7 +764,7 @@ init(user);
 
 ### Type predicate
 
-In modern typescript we can outsource the check to another function which returns a type with **is**. This is called a type predicate.
+In modern typescript we can outsource the check to another function which returns a type with `is`. This `is` called a type predicate.
 
 ```ts
 type FileSource = { type: "file"; path: string };
@@ -773,6 +789,27 @@ function isFile(source: Source): source is FileSource {
 if (isFile(s)) {
  console.log(s.path);
 }
+```
+
+It is interesting to know that this `is` predicate works to cast a `class` instance to a `type` instance:
+
+```ts
+type ServerStatusError = { status: number; error: { code: string; message: string } };
+
+class WebApiError extends Error {
+ constructor(
+  public status: number,
+  public error: unknown,
+ ) {
+  super(JSON.stringify({ status, error }));
+ }
+}
+
+function isServerStatusError(e: unknown): e is ServerStatusError {
+ return typeof e === "object" && e !== null && "status" in e && e.status === 404;
+}
+
+console.log(isServerStatusError(new WebApiError(404, { code: "NOT_FOUND", message: "class instance" }))); // true
 ```
 
 ### Function overload
@@ -979,7 +1016,7 @@ list.visit(logValue);
 
 ## Types from variables with typeof
 
-typeof usually returns a string being the type of the variable in JS. In TS, With **typeof**, we can derive type of a variable when creating a type. Mind that const on primitive types (string and number) will make sure that only the value can be put it the derived type.
+`typeof` usually returns a string being the type of the variable in JS. In TS, with `typeof`, we can derive type of a variable when creating a type. Mind that const on primitive types (string and number) will make sure that only the value can be put it the derived type.
 
 ```ts
 type User = { name: string; age: number };

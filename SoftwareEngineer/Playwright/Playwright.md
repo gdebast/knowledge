@@ -42,10 +42,22 @@ to run only one playwright spec file:
 npx playwright test -c playwright-ct.config.ts BucketHorizonSelection.spec.tsx
 ```
 
-to run only one test from a playwright spec file, specify the line number:
+to run only one test from a playwright spec file, specify the line number. This line must be the one containing `test(...)`
 
 ```
 npx playwright test -c playwright-ct.config.ts BucketHorizonSelection.spec.tsx:13
+```
+
+use `-g` to run the one containing the string after in the `describe` or `test`
+
+```
+npx playwright test -g "second" tests/run-single-test.spec.ts
+```
+
+use `--list` to know the tests that would run, without running them.
+
+```
+npx playwright test tests/run-single-test.spec.ts --list
 ```
 
 to pause the test use `await page.pause()`, and to see the the page during the test `--headed`. So if you want to run a specific test and pause at a point:
@@ -463,18 +475,18 @@ test.describe("sample suite", () => {
 
 The name is computed in priority order:
 
-1. firs the property `aria-labelledby` is used
+1. firs the property `aria-labelledby` is used. This property points to another DOM element id which will be used to resolve its name
 2. then `aria-label`
 3. the text content.
 
-In the following test, if we would change the name by "Bucket horizon", the test would fail:
+In the following test, if we would change the name by "Bucket horizon", the test would fail. Moreover, the `div` name is `toggle select` as its `aria-labelledby` point to `b1` button.
 
 ```ts
 import { expect, test } from "@playwright/test";
 
 const html = `
-  <div>
-    <button aria-label="toggle select" aria-expanded="false">Bucket horizon: Weekly</button>
+  <div aria-labelledby="b1">
+    <button id="b1" aria-label="toggle select" aria-expanded="false">Bucket horizon: Weekly</button>
   </div>`;
 
 test.describe("accessible name, () => {
@@ -557,6 +569,8 @@ page.getByAltText("Form icon");
 page.getByTitle("Please enter your full name");
 page.getByTestId("name-input");
 page.locator("#name-1");
+page.locator('[data-omp="planning-view-grid"]');
+page.locator('[data-omp="planning-view-grid"][data-omp-loading="true"]');
 ```
 
 find respectively:
@@ -568,6 +582,8 @@ find respectively:
 - the `input ` element because its title is `Please enter your full name`
 - the `input ` element because its `data-testid` is `name-input:`
 - the `input ` element because its css locator can be `#name-1` because its id is `#name-1`
+- the inner `div` element because the ccs locator uses the `data-omp` property
+- the inner `div` element because the ccs locator uses the `data-omp` and `data-omp-loading` properties
 
 ```html
 <div class="form-group" role="group">
@@ -579,7 +595,14 @@ find respectively:
   placeholder="Enter your full name (e.g., John Doe)"
   title="Please enter your full name"
  />
+ <div data-omp="planning-view-grid" data-omp-loading="true">grid B</div>
 </div>
+```
+
+It is possible to change the `data-testid` to another attribute with the following command before the test. In this example, the `data-omp` attribute would be used instead.
+
+```ts
+test.use({ testIdAttribute: "data-omp" });
 ```
 
 ## Filtering and chaining locators
