@@ -28,6 +28,8 @@
   },
   "Playwright/Playwright.md": {
     "getByRole and strict mode": ["getByRole"],
+    "Accessibility Tree": ["ariaSnapshot"],
+    "How the name in getByRole is given.": ["aria-label"],
     "More getBy locators": [
       "getByLabel",
       "getByPlaceholder",
