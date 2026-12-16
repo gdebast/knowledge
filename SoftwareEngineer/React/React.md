@@ -33,21 +33,18 @@ An example of a component code. React components are js functions which must sta
 
 ```jsx
 function App() {
-  return (
-    <div>
-      <header>
-        <img src="assets/react-core-concepts.png" alt="Stylized atom" />
-        <h1>React Essentials</h1>
-        <p>
-          Fundamental React concepts you will need for almost any app you are
-          going to build!
-        </p>
-      </header>
-      <main>
-        <h2>Time to get started!</h2>
-      </main>
-    </div>
-  );
+ return (
+  <div>
+   <header>
+    <img src="assets/react-core-concepts.png" alt="Stylized atom" />
+    <h1>React Essentials</h1>
+    <p>Fundamental React concepts you will need for almost any app you are going to build!</p>
+   </header>
+   <main>
+    <h2>Time to get started!</h2>
+   </main>
+  </div>
+ );
 }
 
 export default App;
@@ -72,27 +69,24 @@ Components can refer to other components so they are combinable. In the followin
 
 ```jsx
 function App() {
-  return (
-    <div>
-      <Header />
-      <main>
-        <h2>Time to get started!</h2>
-      </main>
-    </div>
-  );
+ return (
+  <div>
+   <Header />
+   <main>
+    <h2>Time to get started!</h2>
+   </main>
+  </div>
+ );
 }
 
 function Header() {
-  return (
-    <header>
-      <img src="assets/react-core-concepts.png" alt="Stylized atom" />
-      <h1>React Essentials</h1>
-      <p>
-        Fundamental React concepts you will need for almost any app you are
-        going to build!
-      </p>
-    </header>
-  );
+ return (
+  <header>
+   <img src="assets/react-core-concepts.png" alt="Stylized atom" />
+   <h1>React Essentials</h1>
+   <p>Fundamental React concepts you will need for almost any app you are going to build!</p>
+  </header>
+ );
 }
 
 export default App;
@@ -108,24 +102,21 @@ import reactImg from "./assets/react-core-concepts.png";
 const reactDesc = ["Fundamental", "Crucial", "Core"];
 
 function getRandomInt(max) {
-  return Math.floor(Math.random() * (max + 1));
+ return Math.floor(Math.random() * (max + 1));
 }
 
 function Header() {
-  const randomInt = getRandomInt(reactDesc.length - 1);
-  const desc = reactDesc[randomInt];
+ const randomInt = getRandomInt(reactDesc.length - 1);
+ const desc = reactDesc[randomInt];
 
-  return (
-    <header>
-      <img src={reactImg} alt="Stylized atom" />
-      <h1>React Essentials</h1>
-      <p>
-        {desc} React concepts you will need for almost any app you are going to
-        build!
-      </p>
-      {randomInt === 0 ? <p>Zero was selected.</p> : null}
-    </header>
-  );
+ return (
+  <header>
+   <img src={reactImg} alt="Stylized atom" />
+   <h1>React Essentials</h1>
+   <p>{desc} React concepts you will need for almost any app you are going to build!</p>
+   {randomInt === 0 ? <p>Zero was selected.</p> : null}
+  </header>
+ );
 }
 ```
 
@@ -135,7 +126,7 @@ Dynamic properties can be JSX element or array of JSX elements:
 // core concepts
 let coreConceptsElt = [];
 for (const coreConcept of CORE_CONCEPTS) {
-  coreConceptsElt.push(<CoreConcept {...coreConcept} />);
+ coreConceptsElt.push(<CoreConcept {...coreConcept} />);
 }
 ```
 
@@ -153,32 +144,28 @@ Components can have properties when they are added in other components. For that
 import componentImg from "./assets/components.png";
 
 function App() {
-  return (
-    <div>
-      <main>
-        <section id="core-concepts">
-          <h2>Core Concepts</h2>
-          <ul>
-            <CoreConcept
-              title="components"
-              description="the code UI building block"
-              img={componentImg}
-            />
-          </ul>
-        </section>
-      </main>
-    </div>
-  );
+ return (
+  <div>
+   <main>
+    <section id="core-concepts">
+     <h2>Core Concepts</h2>
+     <ul>
+      <CoreConcept title="components" description="the code UI building block" img={componentImg} />
+     </ul>
+    </section>
+   </main>
+  </div>
+ );
 }
 
 function CoreConcept(props) {
-  return (
-    <li>
-      <img src={props.img} />
-      <h3> {props.title} </h3>
-      <p> {props.description}</p>
-    </li>
-  );
+ return (
+  <li>
+   <img src={props.img} />
+   <h3> {props.title} </h3>
+   <p> {props.description}</p>
+  </li>
+ );
 }
 ```
 
@@ -188,35 +175,35 @@ Alternatively, pass the properties via object destructuring:
 import componentImg from "./assets/components.png";
 
 function App() {
-  const data = {
-    title: "components",
-    description: "the code UI building block",
-    image: componentImg,
-  };
+ const data = {
+  title: "components",
+  description: "the code UI building block",
+  image: componentImg,
+ };
 
-  return (
-    <div>
-      <Header />
-      <main>
-        <section id="core-concepts">
-          <h2>Core Concepts</h2>
-          <ul>
-            <CoreConcept {...data} />
-          </ul>
-        </section>
-      </main>
-    </div>
-  );
+ return (
+  <div>
+   <Header />
+   <main>
+    <section id="core-concepts">
+     <h2>Core Concepts</h2>
+     <ul>
+      <CoreConcept {...data} />
+     </ul>
+    </section>
+   </main>
+  </div>
+ );
 }
 
 function CoreConcept(props) {
-  return (
-    <li>
-      <img src={props.image} />
-      <h3> {props.title} </h3>
-      <p> {props.description}</p>
-    </li>
-  );
+ return (
+  <li>
+   <img src={props.image} />
+   <h3> {props.title} </h3>
+   <p> {props.description}</p>
+  </li>
+ );
 }
 ```
 
@@ -224,13 +211,13 @@ Destructuring in component is possible:
 
 ```jsx
 function CoreConcept({ image, title, description }) {
-  return (
-    <li>
-      <img src={image} />
-      <h3> {title} </h3>
-      <p> {description}</p>
-    </li>
-  );
+ return (
+  <li>
+   <img src={image} />
+   <h3> {title} </h3>
+   <p> {description}</p>
+  </li>
+ );
 }
 ```
 
@@ -246,11 +233,11 @@ One of the special properties which is always given, is the “**children**” p
 
 ```jsx
 export default function TabButton(props) {
-  return (
-    <li>
-      <button>{props.children}</button>
-    </li>
-  );
+ return (
+  <li>
+   <button>{props.children}</button>
+  </li>
+ );
 }
 ```
 
@@ -258,26 +245,26 @@ it is possible to give JSX as value for a property. For instance, here, We creat
 
 ```jsx
 export default function Tabs({ children, buttons }) {
-  return (
-    <>
-      <menu> {buttons}</menu>
-      {children}
-    </>
-  );
+ return (
+  <>
+   <menu> {buttons}</menu>
+   {children}
+  </>
+ );
 }
 ```
 
 ```jsx
 <Tabs
-  buttons={
-    <>
-      <p>hello 1</p>
-      <p>hello 2</p>
-      <p>hello 3</p>
-    </>
-  }
+ buttons={
+  <>
+   <p>hello 1</p>
+   <p>hello 2</p>
+   <p>hello 3</p>
+  </>
+ }
 >
-  <p>Content</p>
+ <p>Content</p>
 </Tabs>
 ```
 
@@ -285,42 +272,42 @@ Additionally, we can pass component types and even standard component types (lik
 
 ```jsx
 export default function Tabs({ children, buttons, ButtonsContainer }) {
-  return (
-    <>
-      <ButtonsContainer> {buttons}</ButtonsContainer>
-      {children}
-    </>
-  );
+ return (
+  <>
+   <ButtonsContainer> {buttons}</ButtonsContainer>
+   {children}
+  </>
+ );
 }
 ```
 
 ```jsx
 <Tabs
-  ButtonsContainer="menu"
-  buttons={
-    <>
-      <p>hello 1</p>
-      <p>hello 2</p>
-      <p>hello 3</p>
-    </>
-  }
+ ButtonsContainer="menu"
+ buttons={
+  <>
+   <p>hello 1</p>
+   <p>hello 2</p>
+   <p>hello 3</p>
+  </>
+ }
 >
-  <p>Content</p>
+ <p>Content</p>
 </Tabs>
 ```
 
 ```jsx
 <Tabs
-  ButtonsContainer={Menu}
-  buttons={
-    <>
-      <p>hello 1</p>
-      <p>hello 2</p>
-      <p>hello 3</p>
-    </>
-  }
+ ButtonsContainer={Menu}
+ buttons={
+  <>
+   <p>hello 1</p>
+   <p>hello 2</p>
+   <p>hello 3</p>
+  </>
+ }
 >
-  <p>Content</p>
+ <p>Content</p>
 </Tabs>
 ```
 
@@ -332,28 +319,27 @@ For instance, in the following example, the `isMuted` is optional. "shorthand" b
 
 ```tsx
 type BadgeProps = {
-  label: string;
-  isHighlighted: boolean; // required
-  isMuted?: boolean; // optional -> may be undefined
+ label: string;
+ isHighlighted: boolean; // required
+ isMuted?: boolean; // optional -> may be undefined
 };
 
 function Badge({ label, isHighlighted, isMuted }: BadgeProps) {
-  return (
-    <li>
-      {label}: isHighlighted = {String(isHighlighted)}, isMuted ={" "}
-      {String(isMuted)}
-    </li>
-  );
+ return (
+  <li>
+   {label}: isHighlighted = {String(isHighlighted)}, isMuted = {String(isMuted)}
+  </li>
+ );
 }
 
 export default function App() {
-  return (
-    <ul>
-      <Badge label="shorthand" isHighlighted isMuted />
-      <Badge label="explicit" isHighlighted={true} isMuted={false} />
-      <Badge label="omitted optional" isHighlighted={false} />
-    </ul>
-  );
+ return (
+  <ul>
+   <Badge label="shorthand" isHighlighted isMuted />
+   <Badge label="explicit" isHighlighted={true} isMuted={false} />
+   <Badge label="omitted optional" isHighlighted={false} />
+  </ul>
+ );
 }
 ```
 
@@ -363,12 +349,12 @@ With the \= after the property name, we can declare a default value to it.
 
 ```jsx
 export default function Tabs({ children, buttons, ButtonsContainer = "menu" }) {
-  return (
-    <>
-      <ButtonsContainer> {buttons}</ButtonsContainer>
-      {children}
-    </>
-  );
+ return (
+  <>
+   <ButtonsContainer> {buttons}</ButtonsContainer>
+   {children}
+  </>
+ );
 }
 ```
 
@@ -380,13 +366,13 @@ It is usually a good practice to name the css files containing the styling of th
 import "./CoreConcept.css";
 
 export default function CoreConcept({ image, title, description }) {
-  return (
-    <li>
-      <img src={image} />
-      <h3> {title} </h3>
-      <p> {description}</p>
-    </li>
-  );
+ return (
+  <li>
+   <img src={image} />
+   <h3> {title} </h3>
+   <p> {description}</p>
+  </li>
+ );
 }
 ```
 
@@ -396,15 +382,15 @@ All standard React component names start with a lower case. Those are usually th
 
 ```jsx
 export default function TabButton(props) {
-  const onClick = function () {
-    console.log("hello");
-  };
+ const onClick = function () {
+  console.log("hello");
+ };
 
-  return (
-    <li>
-      <button onClick={onClick}>{props.children}</button>
-    </li>
-  );
+ return (
+  <li>
+   <button onClick={onClick}>{props.children}</button>
+  </li>
+ );
 }
 ```
 
@@ -418,17 +404,17 @@ If we want to update a component visualization we must use the concept of state.
 import { useState } from "react";
 
 export default function RandomTabButton() {
-  const [getNumber, setNumber] = useState(0);
+ const [getNumber, setNumber] = useState(0);
 
-  const onClick = function () {
-    setNumber(Math.random());
-  };
+ const onClick = function () {
+  setNumber(Math.random());
+ };
 
-  return (
-    <li>
-      <button onClick={onClick}>{getNumber}</button>
-    </li>
-  );
+ return (
+  <li>
+   <button onClick={onClick}>{getNumber}</button>
+  </li>
+ );
 }
 ```
 
@@ -438,17 +424,17 @@ We can also pass a function to the setter which will have the previous value as 
 import { useState } from "react";
 
 export default function RandomTabButton() {
-  const [getNumber, setNumber] = useState(0);
+ const [getNumber, setNumber] = useState(0);
 
-  const onClick = function () {
-    setNumber((previousNumber) => previousNumber + 1);
-  };
+ const onClick = function () {
+  setNumber((previousNumber) => previousNumber + 1);
+ };
 
-  return (
-    <li>
-      <button onClick={onClick}>{getNumber}</button>
-    </li>
-  );
+ return (
+  <li>
+   <button onClick={onClick}>{getNumber}</button>
+  </li>
+ );
 }
 ```
 
@@ -458,17 +444,17 @@ When this updater function returns the EXACT same object/array it received, Reac
 import { useState } from "react";
 
 export default function RandomTabButton() {
-  const [getArray, setArray] = useState([]);
+ const [getArray, setArray] = useState([]);
 
-  const onClick = function () {
-    setArray((previousArray) => previousArray);
-  };
+ const onClick = function () {
+  setArray((previousArray) => previousArray);
+ };
 
-  return (
-    <li>
-      <button onClick={onClick}>{getArray.join()}</button>
-    </li>
-  );
+ return (
+  <li>
+   <button onClick={onClick}>{getArray.join()}</button>
+  </li>
+ );
 }
 ```
 
@@ -489,31 +475,28 @@ In the following example, the `Demo` component owns the state. The current state
 import { useState } from "react";
 
 type HorizonPickerProps = {
-  value: string | null;
-  onValueChange: (value: string | null) => void;
+ value: string | null;
+ onValueChange: (value: string | null) => void;
 };
 
 function HorizonPicker({ value, onValueChange }: HorizonPickerProps) {
-  return (
-    <select
-      value={value ?? ""}
-      onChange={(e) => onValueChange(e.target.value || null)}
-    >
-      <option value="">(global)</option>
-      <option value="Daily">Daily</option>
-      <option value="Weekly">Weekly</option>
-    </select>
-  );
+ return (
+  <select value={value ?? ""} onChange={(e) => onValueChange(e.target.value || null)}>
+   <option value="">(global)</option>
+   <option value="Daily">Daily</option>
+   <option value="Weekly">Weekly</option>
+  </select>
+ );
 }
 
 export default function Demo() {
-  const [horizon, setHorizon] = useState<string | null>("Weekly");
-  return (
-    <div>
-      <HorizonPicker value={horizon} onValueChange={setHorizon} />
-      <p>Parent state: {horizon ?? "null"}</p>
-    </div>
-  );
+ const [horizon, setHorizon] = useState<string | null>("Weekly");
+ return (
+  <div>
+   <HorizonPicker value={horizon} onValueChange={setHorizon} />
+   <p>Parent state: {horizon ?? "null"}</p>
+  </div>
+ );
 }
 ```
 
@@ -523,13 +506,13 @@ in react, the css class are passed to an element with property **className**, wh
 
 ```jsx
 export default function TabButton({ children, onClick, isActive }) {
-  return (
-    <li>
-      <button className={isActive ? "active" : null} onClick={onClick}>
-        {children}
-      </button>
-    </li>
-  );
+ return (
+  <li>
+   <button className={isActive ? "active" : null} onClick={onClick}>
+    {children}
+   </button>
+  </li>
+ );
 }
 ```
 
@@ -551,19 +534,19 @@ import { type ComponentType, type ReactNode } from "react";
 
 type SlotProps = { FallbackComponent: ComponentType };
 function Slot({ FallbackComponent }: SlotProps): ReactNode {
-  return <FallbackComponent />;
+ return <FallbackComponent />;
 }
 
 function Fallback(): ReactNode {
-  return <p>Loading...</p>;
+ return <p>Loading...</p>;
 }
 
 export default function Demo() {
-  return (
-    <>
-      <Slot FallbackComponent={Fallback} />
-    </>
-  );
+ return (
+  <>
+   <Slot FallbackComponent={Fallback} />
+  </>
+ );
 }
 ```
 
@@ -573,21 +556,18 @@ Any React component must return a single element. We cannot return multiple elem
 
 ```jsx
 function App() {
-  return (
-    <>
-      <header>
-        <img src="assets/react-core-concepts.png" alt="Stylized atom" />
-        <h1>React Essentials</h1>
-        <p>
-          Fundamental React concepts you will need for almost any app you are
-          going to build!
-        </p>
-      </header>
-      <main>
-        <h2>Time to get started!</h2>
-      </main>
-    </>
-  );
+ return (
+  <>
+   <header>
+    <img src="assets/react-core-concepts.png" alt="Stylized atom" />
+    <h1>React Essentials</h1>
+    <p>Fundamental React concepts you will need for almost any app you are going to build!</p>
+   </header>
+   <main>
+    <h2>Time to get started!</h2>
+   </main>
+  </>
+ );
 }
 
 export default App;
@@ -599,18 +579,18 @@ It is possible to automatically forward properties set as attributes when creati
 
 ```jsx
 <Section title="Examples" id="examples">
-  ...
+ ...
 </Section>
 ```
 
 ```jsx
 export default function Section({ title, children, ...props }) {
-  return (
-    <section {...props}>
-      <h2>{title} </h2>
-      {children}
-    </section>
-  );
+ return (
+  <section {...props}>
+   <h2>{title} </h2>
+   {children}
+  </section>
+ );
 }
 ```
 
@@ -631,13 +611,13 @@ import logo from "../assets/logo.png";
 import "./Header.css";
 
 export default function Header() {
-  return (
-    <header>
-      <img src={logo} alt="A canvas" />
-      <h1>ReactArt</h1>
-      <p style={{ color: "yellow" }}>A community of artists and art-lovers.</p>
-    </header>
-  );
+ return (
+  <header>
+   <img src={logo} alt="A canvas" />
+   <h1>ReactArt</h1>
+   <p style={{ color: "yellow" }}>A community of artists and art-lovers.</p>
+  </header>
+ );
 }
 ```
 
@@ -662,15 +642,13 @@ import logo from "../assets/logo.png";
 import classes from "./Header.module.css";
 
 export default function Header() {
-  return (
-    <header>
-      <img src={logo} alt="A canvas" />
-      <h1>ReactArt</h1>
-      <p className={classes.paragraph}>
-        A community of artists and art-lovers.
-      </p>
-    </header>
-  );
+ return (
+  <header>
+   <img src={logo} alt="A canvas" />
+   <h1>ReactArt</h1>
+   <p className={classes.paragraph}>A community of artists and art-lovers.</p>
+  </header>
+ );
 }
 ```
 
@@ -692,10 +670,10 @@ With that, we can make style component which can be stored in a separated file:
 import { styled } from "styled-components";
 
 const ControlContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
+ display: flex;
+ flex-direction: column;
+ gap: 0.5rem;
+ margin-bottom: 1.5rem;
 `;
 
 export default ControlContainer;
@@ -719,13 +697,13 @@ Alternatively to use the className property to add classes, we can conditionally
 import { styled } from "styled-components";
 
 const Label = styled.label`
-  display: block;
-  margin-bottom: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: ${({ invalid }) => (invalid ? "#f87171" : "#6b7280")};
+ display: block;
+ margin-bottom: 0.5rem;
+ font-size: 0.75rem;
+ font-weight: 700;
+ letter-spacing: 0.1em;
+ text-transform: uppercase;
+ color: ${({ invalid }) => (invalid ? "#f87171" : "#6b7280")};
 `;
 
 export default Label;
@@ -737,34 +715,34 @@ We can also make sure the style of the children components are set in the css of
 import { styled } from "styled-components";
 
 const StyledHeder = styled.header`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+
+ & h1 {
+  font-size: 1.5rem;
+ }
+
+ & p {
+  text-align: center;
+ }
+
+ @media (min-width: 768px) {
+  margin-bottom: 4rem;
 
   & h1 {
-    font-size: 1.5rem;
+   font-size: 2.25rem;
   }
-
-  & p {
-    text-align: center;
-  }
-
-  @media (min-width: 768px) {
-    margin-bottom: 4rem;
-
-    & h1 {
-      font-size: 2.25rem;
-    }
-  }
+ }
 `;
 
 export default function Header() {
-  return (
-    <StyledHeder>
-      <h1>ReactArt</h1>
-      <p>A community of artists and art-lovers.</p>
-    </StyledHeder>
-  );
+ return (
+  <StyledHeder>
+   <h1>ReactArt</h1>
+   <p>A community of artists and art-lovers.</p>
+  </StyledHeder>
+ );
 }
 ```
 
@@ -774,18 +752,18 @@ The & selector can also be used with pseudo selector:
 import { styled } from "styled-components";
 
 const Button = styled.button`
-  padding: 1rem 2rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  border-radius: 0.25rem;
-  color: #1f2937;
-  background-color: #f0b322;
-  border-radius: 6px;
-  border: none;
+ padding: 1rem 2rem;
+ font-weight: 600;
+ text-transform: uppercase;
+ border-radius: 0.25rem;
+ color: #1f2937;
+ background-color: #f0b322;
+ border-radius: 6px;
+ border: none;
 
-  &:hover {
-    background-color: #f0920e;
-  }
+ &:hover {
+  background-color: #f0920e;
+ }
 `;
 
 export default Button;
@@ -804,9 +782,9 @@ import App from "./App";
 import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+ <StrictMode>
+  <App />
+ </StrictMode>,
 );
 ```
 
@@ -827,22 +805,22 @@ To produce the same effect without ref, we should have two states. The two state
 import { useState, useRef } from "react";
 
 export default function Player() {
-  const [playerName, setPlayerName] = useState("unknown entity");
-  const playerNameInput = useRef();
+ const [playerName, setPlayerName] = useState("unknown entity");
+ const playerNameInput = useRef();
 
-  const onClicked = function () {
-    setPlayerName(playerNameInput.current.value);
-  };
+ const onClicked = function () {
+  setPlayerName(playerNameInput.current.value);
+ };
 
-  return (
-    <section id="player">
-      <h2>Welcome {playerName}</h2>
-      <p>
-        <input type="text" ref={playerNameInput} />
-        <button onClick={onClicked}>Set Name</button>
-      </p>
-    </section>
-  );
+ return (
+  <section id="player">
+   <h2>Welcome {playerName}</h2>
+   <p>
+    <input type="text" ref={playerNameInput} />
+    <button onClick={onClicked}>Set Name</button>
+   </p>
+  </section>
+ );
 }
 ```
 
@@ -893,11 +871,11 @@ export default TimeChallenge = function ({ title, targetTime }) {
 
 ```jsx
 export default function ResultModal({ ref, result, targetTime }) {
-  return (
-    <dialog ref={ref} className="result-modal">
-      ...
-    </dialog>
-  );
+ return (
+  <dialog ref={ref} className="result-modal">
+   ...
+  </dialog>
+ );
 }
 ```
 
@@ -947,21 +925,21 @@ export default TimeChallenge = function ({ title, targetTime }) {
 import { useImperativeHandle, useRef } from "react";
 
 export default function ResultModal({ impl, result, targetTime }) {
-  const dialog = useRef();
+ const dialog = useRef();
 
-  useImperativeHandle(impl, () => {
-    return {
-      open() {
-        dialog.current.showModal();
-      },
-    };
-  });
+ useImperativeHandle(impl, () => {
+  return {
+   open() {
+    dialog.current.showModal();
+   },
+  };
+ });
 
-  return (
-    <dialog ref={dialog} className="result-modal">
-      ...
-    </dialog>
-  );
+ return (
+  <dialog ref={dialog} className="result-modal">
+   ...
+  </dialog>
+ );
 }
 ```
 
@@ -993,9 +971,9 @@ A context is usually placed in a store folder and it offers a component made wit
 import { createContext } from "react";
 
 const CartContext = createContext({
-  items: [],
-  addItemToCart: () => {},
-  updateItemInCart: () => {},
+ items: [],
+ addItemToCart: () => {},
+ updateItemInCart: () => {},
 });
 
 export default CartContext;
@@ -1116,12 +1094,12 @@ import Shop from "./components/Shop";
 import CartContextProvider from "./store/shopping-cart-context";
 
 function App() {
-  return (
-    <CartContextProvider>
-      <Header />
-      <Shop />
-    </CartContextProvider>
-  );
+ return (
+  <CartContextProvider>
+   <Header />
+   <Shop />
+  </CartContextProvider>
+ );
 }
 
 export default App;
@@ -1224,19 +1202,19 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
 function Modal({ open, children }) {
-  const dialog = useRef();
+ const dialog = useRef();
 
-  useEffect(() => {
-    if (open) dialog.current.showModal();
-    else dialog.current.close();
-  }, [open]);
+ useEffect(() => {
+  if (open) dialog.current.showModal();
+  else dialog.current.close();
+ }, [open]);
 
-  return createPortal(
-    <dialog className="modal" ref={dialog}>
-      {children}
-    </dialog>,
-    document.getElementById("modal"),
-  );
+ return createPortal(
+  <dialog className="modal" ref={dialog}>
+   {children}
+  </dialog>,
+  document.getElementById("modal"),
+ );
 }
 
 export default Modal;
@@ -1249,31 +1227,31 @@ A way to force the re-installation of the component, and thus the execution of t
 import { useState, useEffect } from "react";
 
 function App() {
-  const [index, setIndex] = useState(0);
+ const [index, setIndex] = useState(0);
 
-  return (
-    <>
-      <Header />
-      <button
-        onClick={() => {
-          setIndex((prev) => prev + 1);
-        }}
-      >
-        {"Click Me"}
-      </button>
-      <h2>{index}</h2>
-    </>
-  );
+ return (
+  <>
+   <Header />
+   <button
+    onClick={() => {
+     setIndex((prev) => prev + 1);
+    }}
+   >
+    {"Click Me"}
+   </button>
+   <h2>{index}</h2>
+  </>
+ );
 }
 
 function Header() {
-  console.log("Header body");
+ console.log("Header body");
 
-  useEffect(() => {
-    console.log("Header Effect");
-  }, []);
+ useEffect(() => {
+  console.log("Header Effect");
+ }, []);
 
-  return <header></header>;
+ return <header></header>;
 }
 
 export default App;
@@ -1313,19 +1291,19 @@ Another interesting use-case of useEffect with its clean-up function, is when th
 import { useEffect, useState } from "react";
 
 export default ProgressBar = function ({ max }) {
-  const [remainingTime, setRemainingTime] = useState(max);
+ const [remainingTime, setRemainingTime] = useState(max);
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setRemainingTime((previousTime) => previousTime - 10);
-    }, 10);
+ useEffect(() => {
+  const timer = setInterval(() => {
+   setRemainingTime((previousTime) => previousTime - 10);
+  }, 10);
 
-    return () => {
-      clearInterval(timer);
-    };
-  }, []);
+  return () => {
+   clearInterval(timer);
+  };
+ }, []);
 
-  return <progress value={remainingTime} max={max} />;
+ return <progress value={remainingTime} max={max} />;
 };
 ```
 
@@ -1344,34 +1322,33 @@ For instance, in following example, the `Demo` component passes `handlePick` to 
 import { useCallback, useState } from "react";
 
 function Picker({ onPick }: { onPick: (value: string) => void }) {
-  const handlePick = useCallback((value: string) => onPick(value), [onPick]);
-  return ["A", "B"].map((v) => (
-    <button key={v} onClick={() => handlePick(v)}>
-      {v}
-    </button>
-  ));
+ const handlePick = useCallback((value: string) => onPick(value), [onPick]);
+ return ["A", "B"].map((v) => (
+  <button key={v} onClick={() => handlePick(v)}>
+   {v}
+  </button>
+ ));
 }
 
 export default function Demo() {
-  const [version, setVersion] = useState("v1");
-  const [log, setLog] = useState<string[]>([]);
-  const handlePick = (value: string) =>
-    setLog((l) => [...l, `${version}: picked ${value}`]);
+ const [version, setVersion] = useState("v1");
+ const [log, setLog] = useState<string[]>([]);
+ const handlePick = (value: string) => setLog((l) => [...l, `${version}: picked ${value}`]);
 
-  return (
-    <div>
-      <button onClick={() => setVersion((v) => (v === "v1" ? "v2" : "v1"))}>
-        Switch to {version === "v1" ? "v2" : "v1"}
-      </button>
-      <p>Current version: {version}</p>
-      <Picker onPick={handlePick} />
-      <ul>
-        {log.map((line, i) => (
-          <li key={i}>{line}</li>
-        ))}
-      </ul>
-    </div>
-  );
+ return (
+  <div>
+   <button onClick={() => setVersion((v) => (v === "v1" ? "v2" : "v1"))}>
+    Switch to {version === "v1" ? "v2" : "v1"}
+   </button>
+   <p>Current version: {version}</p>
+   <Picker onPick={handlePick} />
+   <ul>
+    {log.map((line, i) => (
+     <li key={i}>{line}</li>
+    ))}
+   </ul>
+  </div>
+ );
 }
 ```
 
@@ -1389,31 +1366,31 @@ Rendering does not mean that the states are recreated. To recreate a state, the 
 import { useState } from "react";
 
 function App() {
-  const [index, setIndex] = useState(0);
+ const [index, setIndex] = useState(0);
 
-  return (
-    <>
-      <Header index={index} />
-      <button
-        onClick={() => {
-          setIndex((prev) => prev + 1);
-        }}
-      >
-        {"Click Me"}
-      </button>
-      <h2>{index}</h2>
-    </>
-  );
+ return (
+  <>
+   <Header index={index} />
+   <button
+    onClick={() => {
+     setIndex((prev) => prev + 1);
+    }}
+   >
+    {"Click Me"}
+   </button>
+   <h2>{index}</h2>
+  </>
+ );
 }
 
 function Header({ index }) {
-  const [headerIndex, setHeaderIndex] = useState(index);
+ const [headerIndex, setHeaderIndex] = useState(index);
 
-  return (
-    <header>
-      <h2>Header:{headerIndex}</h2>
-    </header>
-  );
+ return (
+  <header>
+   <h2>Header:{headerIndex}</h2>
+  </header>
+ );
 }
 
 export default App;
@@ -1429,34 +1406,34 @@ For instance, in the following example, the Header component is only re-rendered
 import { useState, memo } from "react";
 
 function App() {
-  const [index, setIndex] = useState(0);
-  const [memoIndex, setMemoIndex] = useState(0);
+ const [index, setIndex] = useState(0);
+ const [memoIndex, setMemoIndex] = useState(0);
 
-  return (
-    <>
-      <Header value={memoIndex} />
-      <button
-        onClick={() => {
-          setIndex((prev) => prev + 1);
-        }}
-      >
-        {"Normal"}
-      </button>
-      <h2>normal:{index}</h2>
-      <button
-        onClick={() => {
-          setMemoIndex((prev) => prev + 1);
-        }}
-      >
-        {"Memo"}
-      </button>
-      <h2>memo:{memoIndex}</h2>
-    </>
-  );
+ return (
+  <>
+   <Header value={memoIndex} />
+   <button
+    onClick={() => {
+     setIndex((prev) => prev + 1);
+    }}
+   >
+    {"Normal"}
+   </button>
+   <h2>normal:{index}</h2>
+   <button
+    onClick={() => {
+     setMemoIndex((prev) => prev + 1);
+    }}
+   >
+    {"Memo"}
+   </button>
+   <h2>memo:{memoIndex}</h2>
+  </>
+ );
 }
 
 const Header = memo(function ({ value }) {
-  return <header>Header:{Math.random()}</header>;
+ return <header>Header:{Math.random()}</header>;
 });
 
 export default App;
@@ -1489,40 +1466,34 @@ To illustrate that let’s make a button that pops buttons. Each added button is
 import { useState } from "react";
 
 function App() {
-  const [array, setArray] = useState([]);
+ const [array, setArray] = useState([]);
 
-  return (
-    <>
-      <button
-        onClick={() => {
-          setArray((prev) => [{ text: "unclicked" }, ...prev]);
-        }}
-      >
-        {"Click Me"}
-      </button>
-      <ol>
-        {array.map((item) => (
-          <Item initialText={item.text} />
-        ))}
-      </ol>
-    </>
-  );
+ return (
+  <>
+   <button
+    onClick={() => {
+     setArray((prev) => [{ text: "unclicked" }, ...prev]);
+    }}
+   >
+    {"Click Me"}
+   </button>
+   <ol>
+    {array.map((item) => (
+     <Item initialText={item.text} />
+    ))}
+   </ol>
+  </>
+ );
 }
 
 function Item({ initialText }) {
-  const [text, setText] = useState(initialText);
+ const [text, setText] = useState(initialText);
 
-  return (
-    <li>
-      <button
-        onClick={() =>
-          setText((prev) => (prev === "unclicked" ? "clicked" : "unclicked"))
-        }
-      >
-        {text}
-      </button>
-    </li>
-  );
+ return (
+  <li>
+   <button onClick={() => setText((prev) => (prev === "unclicked" ? "clicked" : "unclicked"))}>{text}</button>
+  </li>
+ );
 }
 
 export default App;
@@ -1534,43 +1505,34 @@ To counter this, we use the key property with a unique id, which cannot be the i
 import { useState } from "react";
 
 function App() {
-  const [array, setArray] = useState([]);
+ const [array, setArray] = useState([]);
 
-  return (
-    <>
-      <button
-        onClick={() => {
-          setArray((prev) => [
-            { text: "unclicked", id: Math.random() },
-            ...prev,
-          ]);
-        }}
-      >
-        {"Click Me"}
-      </button>
-      <ol>
-        {array.map((item) => (
-          <Item key={item.id} initialText={item.text} />
-        ))}
-      </ol>
-    </>
-  );
+ return (
+  <>
+   <button
+    onClick={() => {
+     setArray((prev) => [{ text: "unclicked", id: Math.random() }, ...prev]);
+    }}
+   >
+    {"Click Me"}
+   </button>
+   <ol>
+    {array.map((item) => (
+     <Item key={item.id} initialText={item.text} />
+    ))}
+   </ol>
+  </>
+ );
 }
 
 function Item({ initialText }) {
-  const [text, setText] = useState(initialText);
+ const [text, setText] = useState(initialText);
 
-  return (
-    <li>
-      <button
-        onClick={() =>
-          setText((prev) => (prev === "unclicked" ? "clicked" : "unclicked"))
-        }
-      >
-        {text}
-      </button>
-    </li>
-  );
+ return (
+  <li>
+   <button onClick={() => setText((prev) => (prev === "unclicked" ? "clicked" : "unclicked"))}>{text}</button>
+  </li>
+ );
 }
 
 export default App;
@@ -1636,26 +1598,26 @@ import { useState, useEffect } from "react";
 import Places from "./Places.jsx";
 
 export default function AvailablePlaces({ onSelectPlace }) {
-  const [availablePlaces, setAvailablePlaces] = useState([]);
+ const [availablePlaces, setAvailablePlaces] = useState([]);
 
-  useEffect(() => {
-    fetch("https://localhost:7068/Places")
-      .then((response) => {
-        return response.json();
-      })
-      .then((places) => {
-        setAvailablePlaces(places);
-      });
-  }, []);
+ useEffect(() => {
+  fetch("https://localhost:7068/Places")
+   .then((response) => {
+    return response.json();
+   })
+   .then((places) => {
+    setAvailablePlaces(places);
+   });
+ }, []);
 
-  return (
-    <Places
-      title="Available Places"
-      places={availablePlaces}
-      fallbackText="No places available."
-      onSelectPlace={onSelectPlace}
-    />
-  );
+ return (
+  <Places
+   title="Available Places"
+   places={availablePlaces}
+   fallbackText="No places available."
+   onSelectPlace={onSelectPlace}
+  />
+ );
 }
 ```
 
@@ -1676,26 +1638,26 @@ import { useState, useEffect } from "react";
 import Places from "./Places.jsx";
 
 export default function AvailablePlaces({ onSelectPlace }) {
-  const [availablePlaces, setAvailablePlaces] = useState([]);
+ const [availablePlaces, setAvailablePlaces] = useState([]);
 
-  async function fetchPlace() {
-    const response = await fetch("https://localhost:7068/Places");
-    const places = await response.json();
-    setAvailablePlaces(places);
-  }
+ async function fetchPlace() {
+  const response = await fetch("https://localhost:7068/Places");
+  const places = await response.json();
+  setAvailablePlaces(places);
+ }
 
-  useEffect(() => {
-    fetchPlace();
-  }, []);
+ useEffect(() => {
+  fetchPlace();
+ }, []);
 
-  return (
-    <Places
-      title="Available Places"
-      places={availablePlaces}
-      fallbackText="No places available."
-      onSelectPlace={onSelectPlace}
-    />
-  );
+ return (
+  <Places
+   title="Available Places"
+   places={availablePlaces}
+   fallbackText="No places available."
+   onSelectPlace={onSelectPlace}
+  />
+ );
 }
 ```
 
@@ -1703,22 +1665,22 @@ A POST request is very similar i.e. we call fetch function with a POST method an
 
 ```jsx
 export async function addEvent(event) {
-  const url = "http://localhost:3000/events";
-  const response = fetch(url, {
-    method: "POST",
-    body: JSON.stringify(event),
-    headers: { "Content-Type": "application/json" },
-  });
+ const url = "http://localhost:3000/events";
+ const response = fetch(url, {
+  method: "POST",
+  body: JSON.stringify(event),
+  headers: { "Content-Type": "application/json" },
+ });
 
-  if (!response.ok) {
-    const error = new Error("An error occurred while adding an events");
-    error.code = response.status;
-    error.info = await response.json();
-    throw error;
-  }
+ if (!response.ok) {
+  const error = new Error("An error occurred while adding an events");
+  error.code = response.status;
+  error.info = await response.json();
+  throw error;
+ }
 
-  const newEvent = await response.json();
-  return newEvent;
+ const newEvent = await response.json();
+ return newEvent;
 }
 ```
 
@@ -1731,31 +1693,31 @@ import { useState, useEffect } from "react";
 import Places from "./Places.jsx";
 
 export default function AvailablePlaces({ onSelectPlace }) {
-  const [availablePlaces, setAvailablePlaces] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+ const [availablePlaces, setAvailablePlaces] = useState([]);
+ const [isLoading, setIsLoading] = useState(false);
 
-  async function fetchPlace() {
-    const response = await fetch("https://localhost:7068/Places");
-    const places = await response.json();
-    setAvailablePlaces(places);
-    setIsLoading(false);
-  }
+ async function fetchPlace() {
+  const response = await fetch("https://localhost:7068/Places");
+  const places = await response.json();
+  setAvailablePlaces(places);
+  setIsLoading(false);
+ }
 
-  useEffect(() => {
-    setIsLoading(true);
-    fetchPlace();
-  }, []);
+ useEffect(() => {
+  setIsLoading(true);
+  fetchPlace();
+ }, []);
 
-  return (
-    <Places
-      title="Available Places"
-      places={availablePlaces}
-      isLoading={isLoading}
-      loadingText="loading data ..."
-      fallbackText="No places available."
-      onSelectPlace={onSelectPlace}
-    />
-  );
+ return (
+  <Places
+   title="Available Places"
+   places={availablePlaces}
+   isLoading={isLoading}
+   loadingText="loading data ..."
+   fallbackText="No places available."
+   onSelectPlace={onSelectPlace}
+  />
+ );
 }
 ```
 
@@ -1771,45 +1733,45 @@ import Places from "./Places.jsx";
 import Error from "./Error.jsx";
 
 export default function AvailablePlaces({ onSelectPlace }) {
-  const [availablePlaces, setAvailablePlaces] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
+ const [availablePlaces, setAvailablePlaces] = useState([]);
+ const [isLoading, setIsLoading] = useState(false);
+ const [error, setError] = useState(null);
 
-  async function fetchPlace() {
-    try {
-      const response = await fetch("https://localhost:7068/Placessss");
-      if (!response.ok) {
-        throw new Error("Failed to fetch places");
-      }
-      const places = await response.json();
-      setAvailablePlaces(places);
-    } catch (error) {
-      console.log("failed", error);
-      setError({ message: error.message || "Failed to fetch places" });
-    }
-    setIsLoading(false);
+ async function fetchPlace() {
+  try {
+   const response = await fetch("https://localhost:7068/Placessss");
+   if (!response.ok) {
+    throw new Error("Failed to fetch places");
+   }
+   const places = await response.json();
+   setAvailablePlaces(places);
+  } catch (error) {
+   console.log("failed", error);
+   setError({ message: error.message || "Failed to fetch places" });
   }
+  setIsLoading(false);
+ }
 
-  useEffect(() => {
-    setIsLoading(true);
-    fetchPlace();
-  }, []);
+ useEffect(() => {
+  setIsLoading(true);
+  fetchPlace();
+ }, []);
 
-  if (error) {
-    console.log("rendering", error);
-    return <Error title="An error occurred" message={error.message} />;
-  }
+ if (error) {
+  console.log("rendering", error);
+  return <Error title="An error occurred" message={error.message} />;
+ }
 
-  return (
-    <Places
-      title="Available Places"
-      places={availablePlaces}
-      isLoading={isLoading}
-      loadingText="loading data ..."
-      fallbackText="No places available."
-      onSelectPlace={onSelectPlace}
-    />
-  );
+ return (
+  <Places
+   title="Available Places"
+   places={availablePlaces}
+   isLoading={isLoading}
+   loadingText="loading data ..."
+   fallbackText="No places available."
+   onSelectPlace={onSelectPlace}
+  />
+ );
 }
 ```
 
@@ -1821,23 +1783,23 @@ In the following example we can see the difference between the GET and the PUT c
 
 ```jsx
 export async function fetchAvailablePlaces() {
-  const response = await fetch("https://localhost:7068/Places");
-  if (!response.ok) {
-    throw new Error("Failed to fetch places");
-  }
-  const places = await response.json();
-  return places;
+ const response = await fetch("https://localhost:7068/Places");
+ if (!response.ok) {
+  throw new Error("Failed to fetch places");
+ }
+ const places = await response.json();
+ return places;
 }
 
 export async function updateUserPlaces(ids) {
-  const response = await fetch("https://localhost:7068/Places/user", {
-    method: "PUT",
-    body: JSON.stringify({ ids: [...ids] }),
-    headers: { "Content-Type": "application/json" },
-  });
-  if (!response.ok) {
-    throw new Error("Failed to set user places");
-  }
+ const response = await fetch("https://localhost:7068/Places/user", {
+  method: "PUT",
+  body: JSON.stringify({ ids: [...ids] }),
+  headers: { "Content-Type": "application/json" },
+ });
+ if (!response.ok) {
+  throw new Error("Failed to set user places");
+ }
 }
 ```
 
@@ -1864,33 +1826,33 @@ For instance, we could make a custom hook which fetches data from a **fetchAsync
 import { useEffect, useState } from "react";
 
 export default function useFetch(fetchAsyncFunction, initialValue) {
-  const [isFetching, setIsFetching] = useState(false);
-  const [error, setError] = useState(null);
-  const [fetchedData, setFetchedData] = useState(initialValue);
+ const [isFetching, setIsFetching] = useState(false);
+ const [error, setError] = useState(null);
+ const [fetchedData, setFetchedData] = useState(initialValue);
 
-  useEffect(() => {
-    async function fetchData() {
-      setIsFetching(true);
-      try {
-        const initialUserPlaces = await fetchAsyncFunction();
-        setFetchedData(initialUserPlaces);
-      } catch (error) {
-        setError({
-          message: error.message || "error fetching data",
-        });
-      }
-      setIsFetching(false);
-    }
+ useEffect(() => {
+  async function fetchData() {
+   setIsFetching(true);
+   try {
+    const initialUserPlaces = await fetchAsyncFunction();
+    setFetchedData(initialUserPlaces);
+   } catch (error) {
+    setError({
+     message: error.message || "error fetching data",
+    });
+   }
+   setIsFetching(false);
+  }
 
-    fetchData();
-  }, [fetchAsyncFunction]);
+  fetchData();
+ }, [fetchAsyncFunction]);
 
-  return {
-    error,
-    isFetching,
-    fetchedData,
-    setFetchedData,
-  };
+ return {
+  error,
+  isFetching,
+  fetchedData,
+  setFetchedData,
+ };
 }
 ```
 
@@ -2004,17 +1966,17 @@ export default function NewEventsSection() {
 
 ```jsx
 export async function fetchEvents() {
-  const response = await fetch("http://localhost:3000/events");
+ const response = await fetch("http://localhost:3000/events");
 
-  if (!response.ok) {
-    const error = new Error("An error occurred while fetching the events");
-    error.code = response.status;
-    error.info = await response.json();
-    throw error;
-  }
+ if (!response.ok) {
+  const error = new Error("An error occurred while fetching the events");
+  error.code = response.status;
+  error.info = await response.json();
+  throw error;
+ }
 
-  const { events } = await response.json();
-  return events;
+ const { events } = await response.json();
+ return events;
 }
 ```
 
@@ -2068,22 +2030,22 @@ export default function NewEventsSection() {
 
 ```jsx
 export async function fetchEvents({ signal }, searchTerm) {
-  let url = "http://localhost:3000/events";
-  if (searchTerm) {
-    url += `?search=${searchTerm}`;
-  }
+ let url = "http://localhost:3000/events";
+ if (searchTerm) {
+  url += `?search=${searchTerm}`;
+ }
 
-  const response = await fetch(url, { signal });
+ const response = await fetch(url, { signal });
 
-  if (!response.ok) {
-    const error = new Error("An error occurred while fetching the events");
-    error.code = response.status;
-    error.info = await response.json();
-    throw error;
-  }
+ if (!response.ok) {
+  const error = new Error("An error occurred while fetching the events");
+  error.code = response.status;
+  error.info = await response.json();
+  throw error;
+ }
 
-  const { events } = await response.json();
-  return events;
+ const { events } = await response.json();
+ return events;
 }
 ```
 
@@ -2110,8 +2072,6 @@ export default function FindEventSection() {
   ...
 }
 ```
-
-###
 
 ### Making a http POST request
 
@@ -2155,23 +2115,21 @@ export default function NewEvent() {
 
 ```jsx
 export async function updateEvent({ id, updatedEvent }) {
-  const url = `http://localhost:3000/events/${id}`;
-  const response = await fetch(url, {
-    method: "PUT",
-    body: JSON.stringify(updatedEvent),
-    headers: { "Content-Type": "application/json" },
-  });
+ const url = `http://localhost:3000/events/${id}`;
+ const response = await fetch(url, {
+  method: "PUT",
+  body: JSON.stringify(updatedEvent),
+  headers: { "Content-Type": "application/json" },
+ });
 
-  if (!response.ok) {
-    const error = new Error(
-      `An error occurred while updating the event with id ${id}`,
-    );
-    error.code = response.status;
-    error.info = await response.json();
-    throw error;
-  }
+ if (!response.ok) {
+  const error = new Error(`An error occurred while updating the event with id ${id}`);
+  error.code = response.status;
+  error.info = await response.json();
+  throw error;
+ }
 
-  return;
+ return;
 }
 ```
 
@@ -2195,8 +2153,6 @@ export default function EditEvent() {
   ...
 }
 ```
-
-###
 
 ### Disabling Automatic Refetching After Invalidations
 
@@ -2249,4 +2205,10 @@ export default function EditEvent() {
 }
 ```
 
-###
+### Configure the retry
+
+By default, the `QueryClient` is bad to not retry on a server and to retry 3 times on a client. By default every retry delay grows exponentially (1s delay, 2s delay, 4s delay, ...). We can change this behavior when making the `QueryClient` with the options `retry` and `retryDelay`, but also as `useQuery` options (next to `queryFn`)
+
+```ts
+const queryClient = new QueryClient({ defaultOptions: { queries: { retry: 3, retryDelay: 100 } } });
+```

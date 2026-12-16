@@ -17,12 +17,10 @@ import { expect, test } from '@playwright/test';
 const html = `
   <div role="listbox" aria-label="Bucket horizon">
     <div role="option">Weekly</div>
-    <div role="option" id="bad">BAD</div>
-  </div>
-  <script>
-    // simulates onError -> disableBucketHorizonId arriving later (after a failed request)
-    setTimeout(() => document.getElementById('bad').setAttribute('aria-disabled', 'true'), 1000);
-  </script>`;
+    <div aria-disabled="true" role="option" id="bad">BAD</div>
+    <button disabled>Click</button>
+
+  </div>`;
 
 test.describe('disabled option', () => {
   test('option becomes disabled after the error', async ({ page }) => {
@@ -30,7 +28,12 @@ test.describe('disabled option', () => {
     const badOption = page.getByRole('option', { name: 'BAD' });
     await expect(badOption).toBeDisabled();
     await expect(badOption).toHaveAttribute('aria-disabled', 'true');
-    await expect(page.getByRole('option', { name: 'Weekly' })).toBeEnabled();
+
+    const weekOption = page.getByRole('option', { name: 'Weekly' });
+    await expect(weekOption).toBeEnabled();
+
+    const disabledBtn = page.getByRole('button', { name: 'Click' });
+    await expect(disabledBtn).toBeDisabled();
     // TRY 1: replace the setTimeout delay by 7000 (the default retry time of TanStack Query). What fails, and why?
     // TRY 2: add `{ timeout: 500 }` to toBeDisabled(). Predict, then run.
     // TRY 3: replace the first assertion by `expect(await badOption.isDisabled()).toBe(true)`. Why does it fail?

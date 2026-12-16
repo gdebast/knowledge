@@ -12,6 +12,7 @@
     "ct": "playwright test -c playwright-ct.config.ts"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"
   },

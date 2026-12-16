@@ -101,10 +101,10 @@ A **page** is a fresh tab in a fresh browser and is only accessible in the test:
 import { test, expect } from "@playwright/test";
 
 test("has title", async ({ page }) => {
-  await page.goto("https://playwright.dev/");
+ await page.goto("https://playwright.dev/");
 
-  // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
+ // Expect a title "to contain" a substring.
+ await expect(page).toHaveTitle(/Playwright/);
 });
 ```
 
@@ -114,14 +114,14 @@ A **context** is an isolated browser session, which can create pages. Cookies an
 import { test, expect } from "@playwright/test";
 
 test("has title on two page", async ({ context }) => {
-  const page1 = await context.newPage();
-  const page2 = await context.newPage();
+ const page1 = await context.newPage();
+ const page2 = await context.newPage();
 
-  await page1.goto("https://playwright.dev/");
-  await page2.goto("https://playwright.dev/");
+ await page1.goto("https://playwright.dev/");
+ await page2.goto("https://playwright.dev/");
 
-  await expect(page1).toHaveTitle(/Playwright/);
-  await expect(page2).toHaveTitle(/Playwright/);
+ await expect(page1).toHaveTitle(/Playwright/);
+ await expect(page2).toHaveTitle(/Playwright/);
 });
 ```
 
@@ -131,17 +131,17 @@ The **browser** always to create multiple context with separate cookies and loca
 import { test, expect } from "@playwright/test";
 
 test("has title on two browser process", async ({ browser }) => {
-  const context1 = await browser.newContext();
-  const context2 = await browser.newContext();
+ const context1 = await browser.newContext();
+ const context2 = await browser.newContext();
 
-  const page1 = await context1.newPage();
-  const page2 = await context2.newPage();
+ const page1 = await context1.newPage();
+ const page2 = await context2.newPage();
 
-  await page1.goto("https://playwright.dev/");
-  await page2.goto("https://playwright.dev/");
+ await page1.goto("https://playwright.dev/");
+ await page2.goto("https://playwright.dev/");
 
-  await expect(page1).toHaveTitle(/Playwright/);
-  await expect(page2).toHaveTitle(/Playwright/);
+ await expect(page1).toHaveTitle(/Playwright/);
+ await expect(page2).toHaveTitle(/Playwright/);
 });
 ```
 
@@ -151,8 +151,8 @@ Those three lambda parameter are related to each other, so by default, we get on
 import { test } from "@playwright/test";
 
 test("lambda parameters", async ({ page, context, browser }) => {
-  console.log(page.context() == context); // true
-  console.log(browser == context.browser()); // true
+ console.log(page.context() == context); // true
+ console.log(browser == context.browser()); // true
 });
 ```
 
@@ -236,13 +236,13 @@ test.step simply groups a test into logical steps. It is convenient to add a sma
 import { test, expect } from "@playwright/test";
 
 test("has title on two page", async ({ page }) => {
-  await test.step("navigate", async () => {
-    await page.goto("https://playwright.dev/");
-  });
+ await test.step("navigate", async () => {
+  await page.goto("https://playwright.dev/");
+ });
 
-  await test.step("assert", async () => {
-    await expect(page).toHaveTitle(/Playwright/);
-  });
+ await test.step("assert", async () => {
+  await expect(page).toHaveTitle(/Playwright/);
+ });
 });
 ```
 
@@ -449,15 +449,13 @@ Playwright has a strict mode that forces each locator call to resolve to exactly
 import { expect, test } from "@playwright/test";
 
 test.describe("sample suite", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("http://localhost:3000/isolation-test.html");
-  });
+ test.beforeEach(async ({ page }) => {
+  await page.goto("http://localhost:3000/isolation-test.html");
+ });
 
-  test("test getByRole", async ({ page }) => {
-    await expect(
-      page.getByRole("button", { name: "Submit form" }),
-    ).toBeVisible();
-  });
+ test("test getByRole", async ({ page }) => {
+  await expect(page.getByRole("button", { name: "Submit form" })).toBeVisible();
+ });
 });
 ```
 
@@ -481,23 +479,23 @@ From a test, it is also possible to print the accessibility tree with `ariaSnaps
 import { expect, test } from "@playwright/test";
 
 test.describe("aria snapshot", () => {
-  test("print and assert the accessibility tree", async ({ page }) => {
-    await page.setContent(`
+ test("print and assert the accessibility tree", async ({ page }) => {
+  await page.setContent(`
       <main>
         <button aria-label="toggle select">Bucket horizon: Weekly</button>
         <ul role="listbox"><li role="option">10 Days</li><li role="option">Weekly</li></ul>
       </main>`);
-    const root = page.getByRole("main");
+  const root = page.getByRole("main");
 
-    console.log(await root.ariaSnapshot()); // read the role and the "name" on each line
+  console.log(await root.ariaSnapshot()); // read the role and the "name" on each line
 
-    await expect(root).toMatchAriaSnapshot(`
+  await expect(root).toMatchAriaSnapshot(`
       - button "toggle select"
       - listbox:
         - option "10 Days"
         - option "Weekly"
     `);
-  });
+ });
 });
 ```
 
@@ -550,11 +548,11 @@ const html = `
   </div>`;
 
 test.describe("accessible name & listbox", () => {
-  test.beforeEach(async ({ page }) => page.setContent(html));
+ test.beforeEach(async ({ page }) => page.setContent(html));
 
-  test("hidden options are not in the accessibility tree", async ({ page }) => {
-    await expect(page.getByRole("option")).toHaveCount(0);
-  });
+ test("hidden options are not in the accessibility tree", async ({ page }) => {
+  await expect(page.getByRole("option")).toHaveCount(0);
+ });
 });
 ```
 
@@ -577,11 +575,11 @@ const html = `
   </div>>`;
 
 test.describe("accessible name & listbox", () => {
-  test.beforeEach(async ({ page }) => page.setContent(html));
+ test.beforeEach(async ({ page }) => page.setContent(html));
 
-  test("Exact name", async ({ page }) => {
-    await expect(page.getByRole("option", { name: "a" })).toHaveCount(2);
-  });
+ test("Exact name", async ({ page }) => {
+  await expect(page.getByRole("option", { name: "a" })).toHaveCount(2);
+ });
 });
 ```
 
@@ -619,14 +617,14 @@ find respectively:
 
 ```html
 <div class="form-group" role="group">
-  <img src="" alt="Form icon" />
-  <label for="name-1">Name:</label>
-  <input
-    id="name-1"
-    data-testid="name-input"
-    placeholder="Enter your full name (e.g., John Doe)"
-    title="Please enter your full name"
-  />
+ <img src="" alt="Form icon" />
+ <label for="name-1">Name:</label>
+ <input
+  id="name-1"
+  data-testid="name-input"
+  placeholder="Enter your full name (e.g., John Doe)"
+  title="Please enter your full name"
+ />
 </div>
 ```
 
@@ -650,41 +648,86 @@ For instance, the following test:
 import { expect, test } from "@playwright/test";
 
 test.describe("sample suite", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("http://localhost:3000/isolation-test.html");
-  });
+ test.beforeEach(async ({ page }) => {
+  await page.goto("http://localhost:3000/isolation-test.html");
+ });
 
-  test("filtering and chaining locators", async ({ page }) => {
-    const todoList = page.getByTestId("todo-list");
-    await expect(todoList).toBeVisible();
+ test("filtering and chaining locators", async ({ page }) => {
+  const todoList = page.getByTestId("todo-list");
+  await expect(todoList).toBeVisible();
 
-    const secondTodo = todoList
-      .getByRole("listitem")
-      .filter({ hasText: "Practice test isolation" });
-    await expect(secondTodo).toBeVisible();
+  const secondTodo = todoList.getByRole("listitem").filter({ hasText: "Practice test isolation" });
+  await expect(secondTodo).toBeVisible();
 
-    const togleButton = secondTodo.getByRole("button", { name: "Toggle" });
-    await expect(togleButton).toBeVisible();
-  });
+  const togleButton = secondTodo.getByRole("button", { name: "Toggle" });
+  await expect(togleButton).toBeVisible();
+ });
 
-  test("test two @smoke", async ({ page }) => {});
+ test("test two @smoke", async ({ page }) => {});
 });
 ```
 
 ```html
 <ul data-testid="todo-list">
-  <li>
-    <span>Learn Playwright testing</span>
-    <button>Toggle</button>
-    <button>Delete</button>
-  </li>
+ <li>
+  <span>Learn Playwright testing</span>
+  <button>Toggle</button>
+  <button>Delete</button>
+ </li>
 
-  <li>
-    <span>Practice test isolation</span>
-    <button>Toggle</button>
-    <button>Delete</button>
-  </li>
+ <li>
+  <span>Practice test isolation</span>
+  <button>Toggle</button>
+  <button>Delete</button>
+ </li>
 </ul>
+```
+
+# Assertions
+
+## Assertion timeout
+
+By default, assertions retry during 5 seconds before concluding that the test failed. This can be changed with the `timeout` property:
+
+```ts
+await expect(badOption).toBeDisabled({ timeout: 10000 });
+await expect(heading).toBeVisible({ timeout: 10000 });
+```
+
+The test can have a global timeout, which gives an amount of ms to finish the entire test:
+
+```ts
+test.setTimeout(10000);
+```
+
+## Asserting that an element is disabled
+
+The standard DOM attributes `disabled` (for buttons) and `aria-disabled` disable an element in the DOM. We can use `toBeDisabled` and `toBeEnabled` assert to test that.
+
+```ts
+import { expect, test } from "@playwright/test";
+
+const html = `
+  <div role="listbox" aria-label="Bucket horizon">
+    <div role="option">Weekly</div>
+    <div aria-disabled="true" role="option" id="bad">BAD</div>
+    <button disabled>Click</button>
+  </div>`;
+
+test.describe("disabled option", () => {
+ test("option becomes disabled after the error", async ({ page }) => {
+  await page.setContent(html);
+  const badOption = page.getByRole("option", { name: "BAD" });
+  await expect(badOption).toBeDisabled();
+  await expect(badOption).toHaveAttribute("aria-disabled", "true");
+
+  const weekOption = page.getByRole("option", { name: "Weekly" });
+  await expect(weekOption).toBeEnabled();
+
+  const disabledBtn = page.getByRole("button", { name: "Click" });
+  await expect(disabledBtn).toBeDisabled();
+ });
+});
 ```
 
 # Reading & writing UI data
@@ -699,31 +742,31 @@ The following example shows the different possibilities:
 import { expect, test } from "@playwright/test";
 
 test.describe("sample suite", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto("http://localhost:3000/isolation-test.html");
-  });
+ test.beforeEach(async ({ page }) => {
+  await page.goto("http://localhost:3000/isolation-test.html");
+ });
 
-  test("Copy-paste example", async ({ page }) => {
-    const email = "gatien.debast@gmail.com";
-    const nameField = page.getByRole("textbox", { name: "Name:" });
-    await nameField.focus();
-    await page.keyboard.type(email);
-    await page.keyboard.press("Control+A");
-    await page.keyboard.press("Control+C");
-    const mailField = page.getByRole("textbox", { name: "Email:" });
-    await mailField.focus();
-    await page.keyboard.press("Control+V");
-  });
+ test("Copy-paste example", async ({ page }) => {
+  const email = "gatien.debast@gmail.com";
+  const nameField = page.getByRole("textbox", { name: "Name:" });
+  await nameField.focus();
+  await page.keyboard.type(email);
+  await page.keyboard.press("Control+A");
+  await page.keyboard.press("Control+C");
+  const mailField = page.getByRole("textbox", { name: "Email:" });
+  await mailField.focus();
+  await page.keyboard.press("Control+V");
+ });
 
-  test("fill form and submit example", async ({ page }) => {
-    const nameField = page.getByRole("textbox", { name: "Name:" });
-    await nameField.fill("Gatien De Bast");
-    const mailField = page.getByRole("textbox", { name: "Email:" });
-    await mailField.focus();
-    await page.keyboard.type("gatien.debast@gmail.com");
-    const submitButton = page.getByRole("button", { name: "Submit" });
-    await submitButton.click();
-  });
+ test("fill form and submit example", async ({ page }) => {
+  const nameField = page.getByRole("textbox", { name: "Name:" });
+  await nameField.fill("Gatien De Bast");
+  const mailField = page.getByRole("textbox", { name: "Email:" });
+  await mailField.focus();
+  await page.keyboard.type("gatien.debast@gmail.com");
+  const submitButton = page.getByRole("button", { name: "Submit" });
+  await submitButton.click();
+ });
 });
 ```
 
@@ -733,12 +776,12 @@ To get the static text in a the DOM, we can use the `textContent`, `innerText`, 
 
 ```js
 test("data retrival", async ({ page }) => {
-  const titleElt = page.getByRole("heading", { name: "Form Submission" });
-  await expect(titleElt).toBeVisible();
-  console.log(await titleElt.textContent());
-  console.log(await titleElt.innerText());
-  console.log(await titleElt.allTextContents());
-  console.log(await titleElt.allInnerTexts());
+ const titleElt = page.getByRole("heading", { name: "Form Submission" });
+ await expect(titleElt).toBeVisible();
+ console.log(await titleElt.textContent());
+ console.log(await titleElt.innerText());
+ console.log(await titleElt.allTextContents());
+ console.log(await titleElt.allInnerTexts());
 });
 ```
 
@@ -746,11 +789,11 @@ To get the value in an input field, we use `inputValue`:
 
 ```js
 test("data writting and retrival", async ({ page }) => {
-  const name = "Gatien De Bast";
-  const nameField = page.getByRole("textbox", { name: "Name:" });
-  await nameField.fill(name);
-  const inputValue = await nameField.inputValue();
-  expect(inputValue).toEqual(name);
+ const name = "Gatien De Bast";
+ const nameField = page.getByRole("textbox", { name: "Name:" });
+ await nameField.fill(name);
+ const inputValue = await nameField.inputValue();
+ expect(inputValue).toEqual(name);
 });
 ```
 
@@ -762,13 +805,13 @@ This can be usefull to get the rows and the cell of a table:
 
 ```js
 test("retriving table data", async ({ page }) => {
-  const addButton = page.getByRole("button", { name: "Add new table row" });
-  await addButton.click();
-  const table = page.getByRole("table", { name: "Data Table" });
-  const firstRow = table.getByRole("rowgroup", { name: "data" }).nth(0);
-  const firstCell = firstRow.locator("td").nth(0);
-  const value = await firstCell.textContent();
-  expect(value).toBeTruthy();
+ const addButton = page.getByRole("button", { name: "Add new table row" });
+ await addButton.click();
+ const table = page.getByRole("table", { name: "Data Table" });
+ const firstRow = table.getByRole("rowgroup", { name: "data" }).nth(0);
+ const firstCell = firstRow.locator("td").nth(0);
+ const value = await firstCell.textContent();
+ expect(value).toBeTruthy();
 });
 ```
 
@@ -782,11 +825,11 @@ In HTML, there is two ways of making the dropdown list:
 
 ```html
 <div class="form-group">
-  <select id="country-select">
-    <option value="">Choose a country</option>
-    <option value="us">United States</option>
-    <option value="ca">Canada</option>
-  </select>
+ <select id="country-select">
+  <option value="">Choose a country</option>
+  <option value="us">United States</option>
+  <option value="ca">Canada</option>
+ </select>
 </div>
 ```
 
@@ -801,16 +844,14 @@ await selectCountry.selectOption({ index: 1 });
 
 ```html
 <div>
-  <div data-testid="skills-trigger">
-    <span id="selected-skills" data-testid="selected-skills"
-      >Select skills</span
-    >
-    <span class="dropdown-arrow">▼</span>
-  </div>
-  <div>
-    <div data-testid="skill-javascript">JavaScript</div>
-    <div data-testid="skill-python">Python</div>
-  </div>
+ <div data-testid="skills-trigger">
+  <span id="selected-skills" data-testid="selected-skills">Select skills</span>
+  <span class="dropdown-arrow">▼</span>
+ </div>
+ <div>
+  <div data-testid="skill-javascript">JavaScript</div>
+  <div data-testid="skill-python">Python</div>
+ </div>
 </div>
 ```
 
@@ -826,19 +867,14 @@ await skillsChoice.click();
 They are simply handled with the `click` or `check` event:
 
 ```js
-const radioIntermediate = page
-  .locator(".radio-label")
-  .filter({ hasText: "Intermediate" });
+const radioIntermediate = page.locator(".radio-label").filter({ hasText: "Intermediate" });
 await radioIntermediate.click();
 ```
 
 Specifically for check-boxes, we can use `uncheck`:
 
 ```js
-const checkBox = page
-  .locator(".checkbox-group")
-  .locator(".checkbox-label")
-  .filter({ hasText: "Frontend" });
+const checkBox = page.locator(".checkbox-group").locator(".checkbox-label").filter({ hasText: "Frontend" });
 await checkBox.check();
 await checkBox.uncheck();
 ```
@@ -875,8 +911,8 @@ Some buttons might open a new tab in the browser. To do that, we must wait for t
 
 ```js
 const [newTabPage] = await Promise.all([
-  page.waitForEvent("popup"),
-  page.getByRole("button", { name: "Open New Tab" }).click(),
+ page.waitForEvent("popup"),
+ page.getByRole("button", { name: "Open New Tab" }).click(),
 ]);
 
 await newTabPage.waitForLoadState();
@@ -889,8 +925,8 @@ Some button also pops new windows, which are also new pages one which we can con
 
 ```js
 const [newWindow] = await Promise.all([
-  page.waitForEvent("popup"),
-  page.getByRole("button", { name: "Open New Window" }).click(),
+ page.waitForEvent("popup"),
+ page.getByRole("button", { name: "Open New Window" }).click(),
 ]);
 await newWindow.waitForLoadState();
 expect(context.pages().length).toBe(2);
